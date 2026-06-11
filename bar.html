@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Aura Lounge — Bar &amp; Cocktails | Aura Archive</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="shortcut icon" href="images/favicon.svg" />
+  <meta name="description" content="Experience The Aura Lounge — Aura Archive's exclusive in-boutique bar serving curated cocktails, fine wines, and artisan beverages in a luxurious setting." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .bar-hero-bg { background-image: url('images/bar-hero.jpg'); }
+
+    /* Dark theme override for this page */
+    body { background-color: var(--charcoal); color: var(--ivory); }
+    .section { background: var(--charcoal); }
+    .section--light { background: var(--ivory); color: var(--charcoal); }
+
+    /* Signature cocktails */
+    .cocktails-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(201,169,110,0.15);
+    }
+    .cocktail-card {
+      background: var(--espresso);
+      padding: 0;
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+    .cocktail-card:hover { transform: scale(1.01); z-index: 1; }
+    .cocktail-img {
+      height: 280px;
+      overflow: hidden;
+    }
+    .cocktail-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8);
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+    .cocktail-card:hover .cocktail-img img { transform: scale(1.06); filter: brightness(0.6); }
+    .cocktail-body { padding: 1.75rem; }
+    .cocktail-name {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--ivory);
+      margin-bottom: 0.35rem;
+    }
+    .cocktail-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      opacity: 0.65;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .cocktail-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(201,169,110,0.2);
+    }
+    .cocktail-notes {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .cocktail-price {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    /* Full drinks menu tabs */
+    .menu-tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(201,169,110,0.2);
+      margin-bottom: 2.5rem;
+      overflow-x: auto;
+    }
+    .menu-tab {
+      padding: 0.85rem 1.75rem;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.5);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .menu-tab.active,
+    .menu-tab:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* Drink list */
+    .drink-list { display: flex; flex-direction: column; }
+    .drink-panel { display: none; }
+    .drink-panel.active { display: block; }
+    .drink-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(201,169,110,0.1);
+    }
+    .drink-item:last-child { border-bottom: none; }
+    .drink-info h4 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      color: var(--ivory);
+      margin-bottom: 0.2rem;
+    }
+    .drink-info p {
+      font-size: 0.78rem;
+      font-weight: 300;
+      opacity: 0.55;
+    }
+    .drink-price {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Ambience section */
+    .ambience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+    }
+    .ambience-img {
+      height: 300px;
+      overflow: hidden;
+    }
+    .ambience-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7);
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+    .ambience-img:hover img { transform: scale(1.05); filter: brightness(0.5); }
+
+    /* Reserve form */
+    .reserve-section {
+      background: var(--espresso);
+      padding: 80px 0;
+    }
+    .reserve-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .reserve-grid .full { grid-column: 1 / -1; }
+    .reserve-section .form-group label { color: var(--gold); }
+    .reserve-section input,
+    .reserve-section select,
+    .reserve-section textarea {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(201,169,110,0.3);
+      color: var(--ivory);
+    }
+    .reserve-section input:focus,
+    .reserve-section select:focus { border-color: var(--gold); }
+    .reserve-section select option { background: var(--espresso); }
+
+    /* Hours card */
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .hours-card {
+      background: rgba(201,169,110,0.08);
+      border: 1px solid rgba(201,169,110,0.15);
+      padding: 2rem;
+      text-align: center;
+    }
+    .hours-card h4 {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .hours-card .time {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+    .hours-card p { font-size: 0.8rem; opacity: 0.55; }
+
+    @media (max-width: 900px) {
+      .cocktails-grid { grid-template-columns: 1fr 1fr; }
+      .ambience-grid  { grid-template-columns: 1fr 1fr; }
+      .hours-grid     { grid-template-columns: 1fr; }
+      .reserve-grid   { grid-template-columns: 1fr; }
+      .reserve-grid .full { grid-column: 1; }
+    }
+    @media (max-width: 600px) {
+      .cocktails-grid { grid-template-columns: 1fr; }
+      .ambience-grid  { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="events.html">Events</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="sports.html">Sports</a></li>
+          </ul>
+        </li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="wedding.html">Wedding</a></li>
+        <li><a href="bar.html" class="active">Bar</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="jobs.html">Careers</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="reference.html" class="btn-ref">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── FULL HERO ── -->
+  <section class="hero" aria-label="Bar hero">
+    <div class="hero-bg bar-hero-bg" role="img" aria-label="Aura Lounge interior — dark wood bar with gold fixtures and ambient lighting"></div>
+    <div class="hero-content">
+      <span class="section-label">Members &amp; Guests</span>
+      <h1>The Aura<br><em>Lounge</em></h1>
+      <p>Where fashion pauses and indulgence begins. An exclusive in-boutique bar experience unlike any other in Sydney.</p>
+      <div class="hero-cta">
+        <a href="#reserve" class="btn btn-gold">Reserve a Table</a>
+        <a href="menu.html" class="btn btn-outline">View Full Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTRO ── -->
+  <section class="section" aria-labelledby="bar-intro">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;">
+        <div class="fade-in">
+          <span class="section-label">The Experience</span>
+          <h2 class="section-title" id="bar-intro">A Bar Born from Couture</h2>
+          <div class="divider divider--left"></div>
+          <p style="opacity:0.8;">The Aura Lounge is not an afterthought — it is an integral part of the Aura Archive experience. Nestled within our boutique, the Lounge was designed by the same architects who shaped our retail space: dark mahogany, hand-hammered gold fixtures, and leather seating that invites you to stay.</p>
+          <br>
+          <p style="opacity:0.6;">Our drinks programme is curated with the same rigour we apply to our fashion collections. Every cocktail tells a story — of texture, contrast, and intention. Led by Head Bartender Rafael Torres, the Lounge menu changes seasonally to reflect the mood of our current collection.</p>
+          <br>
+          <a href="#reserve" class="btn btn-gold">Make a Reservation</a>
+        </div>
+        <div class="fade-in">
+          <img src="images/bar-1.jpg"
+               alt="Close-up of a craft cocktail being poured in the Aura Lounge — amber liquid, gold rim glassware"
+               loading="lazy"
+               style="width:100%; height:480px; object-fit:cover;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SIGNATURE COCKTAILS ── -->
+  <section class="section" style="padding-top:0;" aria-labelledby="cocktails-heading">
+    <div class="container">
+      <div class="fade-in" style="margin-bottom:2rem;">
+        <span class="section-label">Handcrafted</span>
+        <h2 id="cocktails-heading">Signature Cocktails</h2>
+        <div class="divider divider--left"></div>
+      </div>
+    </div>
+    <div class="cocktails-grid">
+      <article class="cocktail-card fade-in">
+        <div class="cocktail-img">
+          <img src="images/bar-2.jpg"
+               alt="The Obsidian — a dark rum cocktail with activated charcoal and gold leaf garnish"
+               loading="lazy" />
+        </div>
+        <div class="cocktail-body">
+          <h3 class="cocktail-name">The Obsidian</h3>
+          <p class="cocktail-desc">Dark rum, activated charcoal syrup, fresh lime, ginger beer, gold leaf garnish. As dark and complex as the collection it was named for.</p>
+          <div class="cocktail-footer">
+            <span class="cocktail-notes">Spirit-Forward · Bold</span>
+            <span class="cocktail-price">$26</span>
+          </div>
+        </div>
+      </article>
+      <article class="cocktail-card fade-in">
+        <div class="cocktail-img">
+          <img src="images/bar-3.jpg"
+               alt="The Champagne Aura — a champagne flute with edible gold dust and rose petal float"
+               loading="lazy" />
+        </div>
+        <div class="cocktail-body">
+          <h3 class="cocktail-name">The Champagne Aura</h3>
+          <p class="cocktail-desc">Billecart-Salmon Brut, elderflower liqueur, edible gold dust, dehydrated rose petal. Effortless. Iconic. Unmistakably Aura.</p>
+          <div class="cocktail-footer">
+            <span class="cocktail-notes">Light · Floral · Celebratory</span>
+            <span class="cocktail-price">$34</span>
+          </div>
+        </div>
+      </article>
+      <article class="cocktail-card fade-in">
+        <div class="cocktail-img">
+          <img src="images/bar-1.jpg"
+               alt="The Espresso Noir — a rich espresso martini with dark crema and coffee bean garnish"
+               loading="lazy" />
+        </div>
+        <div class="cocktail-body">
+          <h3 class="cocktail-name">The Espresso Noir</h3>
+          <p class="cocktail-desc">Double-shot Mecca espresso, Kahlúa, Belvedere vodka, vanilla bean syrup, three coffee beans. The night's best companion.</p>
+          <div class="cocktail-footer">
+            <span class="cocktail-notes">Rich · Smooth · Energising</span>
+            <span class="cocktail-price">$24</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── FULL MENU TABS ── -->
+  <section class="section" aria-labelledby="drinks-menu-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:2rem;">
+        <span class="section-label">Drinks List</span>
+        <h2 id="drinks-menu-heading">The Full Menu</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="menu-tabs fade-in" role="tablist" aria-label="Drinks menu categories">
+        <button class="menu-tab active" role="tab" onclick="switchTab(this,'cocktails')">Cocktails</button>
+        <button class="menu-tab" role="tab" onclick="switchTab(this,'champagne')">Champagne &amp; Wine</button>
+        <button class="menu-tab" role="tab" onclick="switchTab(this,'spirits')">Spirits</button>
+        <button class="menu-tab" role="tab" onclick="switchTab(this,'nonalcoholic')">Non-Alcoholic</button>
+      </div>
+
+      <!-- Cocktails -->
+      <div class="drink-panel active fade-in" id="panel-cocktails">
+        <div class="drink-item"><div class="drink-info"><h4>The Obsidian</h4><p>Dark rum, activated charcoal, lime, ginger beer, gold leaf</p></div><span class="drink-price">$26</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>The Champagne Aura</h4><p>Billecart-Salmon Brut, elderflower, edible gold dust, rose petal</p></div><span class="drink-price">$34</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>The Espresso Noir</h4><p>Mecca double espresso, Kahlúa, Belvedere, vanilla bean</p></div><span class="drink-price">$24</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>The Archive Negroni</h4><p>Hendrick's gin, Campari, Martini Rosso, orange peel, smoke</p></div><span class="drink-price">$28</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Ivory Mule</h4><p>Grey Goose, fresh ginger, yuzu, fever-tree ginger beer, mint</p></div><span class="drink-price">$22</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Gold Rush Sour</h4><p>Bourbon, fresh lemon, honey syrup, egg white, bitters</p></div><span class="drink-price">$25</span></div>
+      </div>
+
+      <!-- Champagne & Wine -->
+      <div class="drink-panel fade-in" id="panel-champagne">
+        <div class="drink-item"><div class="drink-info"><h4>Billecart-Salmon Brut NV</h4><p>Champagne, France — Glass / Bottle</p></div><span class="drink-price">$28 / $145</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Krug Grande Cuvée</h4><p>Champagne, France — Bottle</p></div><span class="drink-price">$380</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Whispering Angel Rosé</h4><p>Provence, France — Glass / Bottle</p></div><span class="drink-price">$22 / $110</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Cloudy Bay Sauvignon Blanc</h4><p>Marlborough, NZ — Glass / Bottle</p></div><span class="drink-price">$18 / $88</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Penfolds Bin 389 Cabernet Shiraz</h4><p>South Australia — Glass / Bottle</p></div><span class="drink-price">$24 / $120</span></div>
+      </div>
+
+      <!-- Spirits -->
+      <div class="drink-panel fade-in" id="panel-spirits">
+        <div class="drink-item"><div class="drink-info"><h4>Belvedere Vodka</h4><p>Poland — Served neat or on ice</p></div><span class="drink-price">$18</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Hendrick's Gin</h4><p>Scotland — With fever-tree and cucumber</p></div><span class="drink-price">$19</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Blanton's Single Barrel Bourbon</h4><p>Kentucky, USA — Neat or one rock</p></div><span class="drink-price">$28</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Don Julio 1942 Tequila</h4><p>Jalisco, Mexico — Served neat</p></div><span class="drink-price">$32</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>The Macallan 12 Year</h4><p>Speyside, Scotland — Neat or splash</p></div><span class="drink-price">$26</span></div>
+      </div>
+
+      <!-- Non-Alcoholic -->
+      <div class="drink-panel fade-in" id="panel-nonalcoholic">
+        <div class="drink-item"><div class="drink-info"><h4>Aura Sparkling Elderflower</h4><p>House blend, sparkling water, elderflower, lime, mint</p></div><span class="drink-price">$14</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Cold Brew Tonic</h4><p>Mecca cold brew, fever-tree tonic, orange zest</p></div><span class="drink-price">$12</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Sanbittèr Ruby Spritz</h4><p>Sanbittèr, soda, grapefruit, rosemary sprig</p></div><span class="drink-price">$13</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Pressed Juices</h4><p>Daily selection — ask your host</p></div><span class="drink-price">$11</span></div>
+        <div class="drink-item"><div class="drink-info"><h4>Artisan Still &amp; Sparkling Water</h4><p>Acqua Panna / San Pellegrino — 750ml</p></div><span class="drink-price">$9</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AMBIENCE ── -->
+  <section class="section" style="padding-top:0;" aria-labelledby="ambience-heading">
+    <div class="container" style="margin-bottom:1.5rem;">
+      <div class="fade-in">
+        <span class="section-label">The Space</span>
+        <h2 id="ambience-heading">The Ambience</h2>
+        <div class="divider divider--left"></div>
+      </div>
+    </div>
+    <div class="ambience-grid">
+      <div class="ambience-img fade-in">
+        <img src="images/bar-hero.jpg" alt="Aura Lounge — panoramic view of the full bar with leather seating and gold pendant lighting" loading="lazy" />
+      </div>
+      <div class="ambience-img fade-in">
+        <img src="images/bar-1.jpg" alt="Bartender crafting a cocktail at the Aura Lounge bar — precision and elegance" loading="lazy" />
+      </div>
+      <div class="ambience-img fade-in">
+        <img src="images/bar-2.jpg" alt="Aura Lounge intimate seating area with velvet chairs and fashion editorials on the wall" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOURS ── -->
+  <section class="section" aria-labelledby="hours-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:2.5rem;">
+        <span class="section-label">When to Visit</span>
+        <h2 id="hours-heading">Opening Hours</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="hours-grid fade-in">
+        <div class="hours-card">
+          <h4>Monday – Thursday</h4>
+          <div class="time">12pm – 9pm</div>
+          <p>Walk-ins welcome · Reservations preferred</p>
+        </div>
+        <div class="hours-card">
+          <h4>Friday – Saturday</h4>
+          <div class="time">12pm – 11pm</div>
+          <p>Reservations strongly recommended</p>
+        </div>
+        <div class="hours-card">
+          <h4>Sunday</h4>
+          <div class="time">1pm – 7pm</div>
+          <p>Reservations required · Members priority</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESERVE ── -->
+  <section class="reserve-section" id="reserve" aria-labelledby="reserve-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:3rem;">
+        <span class="section-label">Book Your Visit</span>
+        <h2 id="reserve-heading">Reserve a Table</h2>
+        <div class="divider"></div>
+        <p style="opacity:0.65; max-width:480px; margin:0 auto;">Reservations are recommended, especially on weekends. Members receive priority booking and complimentary welcome drinks.</p>
+      </div>
+      <form action="#" method="post" aria-label="Table reservation form" style="max-width:680px; margin:0 auto;">
+        <div class="reserve-grid fade-in">
+          <div class="form-group">
+            <label for="res-name">Full Name *</label>
+            <input type="text" id="res-name" name="name" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="res-email">Email Address *</label>
+            <input type="email" id="res-email" name="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="res-date">Preferred Date *</label>
+            <input type="date" id="res-date" name="date" required />
+          </div>
+          <div class="form-group">
+            <label for="res-time">Preferred Time *</label>
+            <select id="res-time" name="time" required>
+              <option value="" disabled selected>Select time</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>4:00 PM</option>
+              <option>6:00 PM</option>
+              <option>7:00 PM</option>
+              <option>8:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="res-guests">Number of Guests *</label>
+            <select id="res-guests" name="guests" required>
+              <option value="" disabled selected>Select</option>
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5–8 Guests (Private)</option>
+              <option>9+ Guests (Event Enquiry)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="res-occasion">Occasion</label>
+            <select id="res-occasion" name="occasion">
+              <option value="" disabled selected>Optional</option>
+              <option>Shopping Session</option>
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Business Meeting</option>
+              <option>Private Event</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="res-notes">Special Requests</label>
+            <textarea id="res-notes" name="notes" placeholder="Dietary requirements, accessibility needs, special requests..."></textarea>
+          </div>
+          <div class="form-group full" style="text-align:center;">
+            <button type="submit" class="btn btn-gold" style="padding:1rem 3rem;">Confirm Reservation</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+          <p>A high-end fashion boutique curating contemporary couture, bridal collections, and luxury lifestyle experiences. Style is not what you wear — it is who you are.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="wedding.html">Wedding</a></li>
+            <li><a href="bar.html">Bar &amp; Lounge</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="staff.html">Our Staff</a></li>
+            <li><a href="jobs.html">Careers</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reference.html">References</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact.html">123 Couture Lane, Sydney NSW 2000</a></li>
+            <li><a href="tel:+61291234567">+61 2 9123 4567</a></li>
+            <li><a href="mailto:hello@auraarchive.com.au">hello@auraarchive.com.au</a></li>
+          </ul>
+          <h4 style="margin-top:1.5rem;">Hours</h4>
+          <ul>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Mon–Thu: 12pm – 9pm</span></li>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Fri–Sat: 12pm – 11pm</span></li>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Sunday: 1pm – 7pm</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p>
+                <!-- Source: Font Awesome social icons — https://fontawesome.com | Font Awesome Free Licence -->
+        <div class="social-icons" aria-label="Follow us on social media">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <div class="w3c-badges">
+          <a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener">
+            <img src="images/w3c-html5.png" alt="Valid HTML5 — W3C validation badge" width="88" height="31" />
+          </a>
+          <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener">
+            <img src="images/w3c-css.png" alt="Valid CSS — W3C CSS validation badge" width="88" height="31" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function switchTab(btn, panel) {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.drink-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + panel).classList.add('active');
+    }
+  </script>
+</body>
+</html>

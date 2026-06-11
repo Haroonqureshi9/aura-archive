@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Aura Archive</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="shortcut icon" href="images/favicon.svg" />
+  <meta name="description" content="Explore Aura Archive's exclusive services — from private fashion events and luxury styling to sport luxe collections and bridal consultations." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .services-hero-bg {
+      background-image: url('images/hero-home.jpg');
+    }
+
+    /* Services intro */
+    .services-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* Large service cards */
+    .service-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+      margin-bottom: 2px;
+    }
+    .service-block.reverse { direction: rtl; }
+    .service-block.reverse > * { direction: ltr; }
+    .service-img {
+      overflow: hidden;
+      position: relative;
+    }
+    .service-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s ease;
+    }
+    .service-img:hover img { transform: scale(1.05); }
+    .service-text {
+      padding: 4rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .service-text.bg-ivory   { background: var(--ivory); }
+    .service-text.bg-dark    { background: var(--charcoal); color: var(--ivory); }
+    .service-text.bg-espresso { background: var(--espresso); color: var(--ivory); }
+    .service-text p { opacity: 0.82; margin-bottom: 1rem; }
+    .service-text ul {
+      margin: 1rem 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .service-text ul li {
+      font-size: 0.88rem;
+      font-weight: 400;
+      opacity: 0.8;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .service-text ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    /* Sub-service cards */
+    .sub-services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .sub-card {
+      position: relative;
+      height: 380px;
+      overflow: hidden;
+      display: block;
+    }
+    .sub-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6);
+      transition: transform 0.65s ease, filter 0.65s ease;
+    }
+    .sub-card:hover img { transform: scale(1.07); filter: brightness(0.4); }
+    .sub-card-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      color: var(--ivory);
+    }
+    .sub-card-content span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .sub-card-content h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .sub-card-content p  { font-size: 0.88rem; font-weight: 300; opacity: 0.85; margin-bottom: 1rem; max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .sub-card:hover .sub-card-content p { max-height: 80px; }
+    .sub-card-content .btn { align-self: flex-start; opacity: 0; transform: translateY(10px); transition: opacity 0.35s ease, transform 0.35s ease; }
+    .sub-card:hover .sub-card-content .btn { opacity: 1; transform: translateY(0); }
+
+    /* Process steps */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      counter-reset: step;
+    }
+    .step {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid rgba(201,169,110,0.2);
+      position: relative;
+      counter-increment: step;
+    }
+    .step:last-child { border-right: none; }
+    .step::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      color: rgba(201,169,110,0.15);
+      display: block;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .step h3 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--ivory); }
+    .step p  { font-size: 0.85rem; font-weight: 300; opacity: 0.65; }
+
+    /* CTA band */
+    .cta-band {
+      background: var(--gold);
+      padding: 60px 0;
+      text-align: center;
+    }
+    .cta-band h2 { color: var(--charcoal); margin-bottom: 0.75rem; }
+    .cta-band p  { color: var(--espresso); margin-bottom: 1.75rem; font-weight: 400; }
+
+    @media (max-width: 900px) {
+      .services-intro { grid-template-columns: 1fr; }
+      .service-block { grid-template-columns: 1fr; min-height: auto; }
+      .service-block.reverse { direction: ltr; }
+      .service-text { padding: 2.5rem 2rem; }
+      .sub-services { grid-template-columns: 1fr; }
+      .sub-card { height: 320px; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .step { border-right: none; border-bottom: 1px solid rgba(201,169,110,0.2); }
+      .step:nth-child(odd) { border-right: 1px solid rgba(201,169,110,0.2); }
+      .step:last-child { border-bottom: none; }
+    }
+    @media (max-width: 600px) {
+      .process-steps { grid-template-columns: 1fr; }
+      .step:nth-child(odd) { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html" class="active">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="events.html">Events</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="sports.html">Sports</a></li>
+          </ul>
+        </li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="wedding.html">Wedding</a></li>
+        <li><a href="bar.html">Bar</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="jobs.html">Careers</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="reference.html" class="btn-ref">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero" aria-label="Services hero">
+    <div class="hero-bg services-hero-bg" role="img" aria-label="Fashion runway show with models in couture gowns"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="section-label">What We Offer</span>
+        <h1>Luxury, Defined<br>by <em>Experience</em></h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTRO ── -->
+  <section class="section" aria-labelledby="services-intro-heading">
+    <div class="container">
+      <div class="services-intro">
+        <div class="fade-in">
+          <span class="section-label">Our Services</span>
+          <h2 class="section-title" id="services-intro-heading">Beyond the Boutique</h2>
+          <div class="divider divider--left"></div>
+          <p>Aura Archive is more than a place to shop — it is an ecosystem of luxury experiences designed to elevate every aspect of your relationship with fashion. From exclusive runway events to personalised styling sessions, we offer a world of service as refined as our collection.</p>
+          <br>
+          <p style="opacity:0.7;">Each service is delivered by our team of passionate experts who live and breathe fashion. Because at Aura Archive, exceptional is simply the minimum standard.</p>
+        </div>
+        <div class="fade-in" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <img src="images/styling-rack.jpg"
+               alt="Stylist arranging a rack of luxury designer clothing in a boutique"
+               loading="lazy"
+               style="width:100%; height:260px; object-fit:cover;" />
+          <img src="images/garments.jpg"
+               alt="Neatly folded luxury garments in charcoal and ivory tones"
+               loading="lazy"
+               style="width:100%; height:260px; object-fit:cover; margin-top:2rem;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICE BLOCKS ── -->
+
+  <!-- Personal Styling -->
+  <div class="service-block" aria-label="Personal styling service">
+    <div class="service-img">
+      <img src="images/parallax-quote.jpg"
+           alt="Personal stylist presenting garment options to a client in a private suite"
+           loading="lazy" />
+    </div>
+    <div class="service-text bg-ivory fade-in">
+      <span class="section-label">Signature Service</span>
+      <h2>Personal Styling</h2>
+      <div class="divider divider--left"></div>
+      <p>Our expert stylists work one-on-one with you to build a wardrobe that reflects your personality, lifestyle, and aspirations. Every session is completely personalised.</p>
+      <ul>
+        <li>One-on-one wardrobe consultation</li>
+        <li>Seasonal capsule wardrobe planning</li>
+        <li>Event and occasion dressing</li>
+        <li>Home wardrobe audit service</li>
+      </ul>
+      <a href="contact.html" class="btn btn-dark" style="align-self:flex-start;">Book a Session</a>
+    </div>
+  </div>
+
+  <!-- Private Events -->
+  <div class="service-block reverse" aria-label="Private events service">
+    <div class="service-img">
+      <img src="images/event-card.jpg"
+           alt="Exclusive private fashion event with champagne and runway showcase"
+           loading="lazy" />
+    </div>
+    <div class="service-text bg-dark fade-in">
+      <span class="section-label">Experiences</span>
+      <h2>Private Events</h2>
+      <div class="divider divider--left"></div>
+      <p>From intimate trunk shows to full-scale runway productions, Aura Archive produces some of Sydney's most exclusive fashion events — for our clients and for the industry.</p>
+      <ul>
+        <li>Private runway shows for VIP clients</li>
+        <li>Designer meet-and-greet evenings</li>
+        <li>Seasonal collection launch parties</li>
+        <li>Corporate fashion experiences</li>
+      </ul>
+      <a href="events.html" class="btn btn-gold" style="align-self:flex-start;">View Events</a>
+    </div>
+  </div>
+
+  <!-- Bridal -->
+  <div class="service-block" aria-label="Bridal service">
+    <div class="service-img">
+      <img src="images/bridal-card.jpg"
+           alt="Bridal consultation with designer gowns displayed in a sunlit atelier"
+           loading="lazy" />
+    </div>
+    <div class="service-text bg-espresso fade-in">
+      <span class="section-label">Bridal Studio</span>
+      <h2>Wedding &amp; Bridal</h2>
+      <div class="divider divider--left"></div>
+      <p>Your wedding day deserves perfection. Our bridal studio offers a deeply personal journey — from the first sketch to the final fitting — ensuring your gown is nothing short of extraordinary.</p>
+      <ul>
+        <li>Bespoke bridal gown design</li>
+        <li>Bridal party styling &amp; coordination</li>
+        <li>Alterations &amp; fittings service</li>
+        <li>Honeymoon wardrobe curation</li>
+      </ul>
+      <a href="wedding.html" class="btn btn-gold" style="align-self:flex-start;">Explore Bridal</a>
+    </div>
+  </div>
+
+  <!-- ── SUB-SERVICES (Events / Games / Sports) ── -->
+  <section aria-labelledby="sub-heading">
+    <div class="text-center section fade-in" style="padding-bottom:0;">
+      <span class="section-label">Explore More</span>
+      <h2 id="sub-heading">Specialised Experiences</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="sub-services">
+      <a href="events.html" class="sub-card" aria-label="Fashion Events page">
+        <img src="images/events-sub.jpg"
+             alt="Fashionable guests at a luxury fashion event with dramatic lighting"
+             loading="lazy" />
+        <div class="sub-card-content">
+          <span>Sub-Service</span>
+          <h3>Events</h3>
+          <p>Fashion weeks, pop-up installations, and VIP nights that blur the line between art and fashion.</p>
+          <span class="btn btn-gold">Discover</span>
+        </div>
+      </a>
+      <a href="games.html" class="sub-card" aria-label="Fashion Games page">
+        <img src="images/games-sub.jpg"
+             alt="Interactive fashion experience with digital styling tools and displays"
+             loading="lazy" />
+        <div class="sub-card-content">
+          <span>Sub-Service</span>
+          <h3>Games</h3>
+          <p>Interactive fashion games, styling challenges, and immersive digital experiences for our community.</p>
+          <span class="btn btn-gold">Discover</span>
+        </div>
+      </a>
+      <a href="sports.html" class="sub-card" aria-label="Sport Luxe page">
+        <img src="images/sport-cat.jpg"
+             alt="Luxury athleisure collection with premium sportswear and accessories"
+             loading="lazy" />
+        <div class="sub-card-content">
+          <span>Sub-Service</span>
+          <h3>Sports</h3>
+          <p>Our Sport Luxe division where high performance meets high fashion — curated for the active elite.</p>
+          <span class="btn btn-gold">Discover</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── PROCESS ── -->
+  <section class="section section--dark" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title" id="process-heading">The Aura Archive Experience</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="process-steps">
+        <div class="step fade-in">
+          <h3>Consultation</h3>
+          <p>Your journey begins with a discovery conversation — in person, by phone, or via email — to understand your style, needs, and vision.</p>
+        </div>
+        <div class="step fade-in">
+          <h3>Curation</h3>
+          <p>Our stylists handpick pieces from our current collection and source exclusive items from our designer network specifically for you.</p>
+        </div>
+        <div class="step fade-in">
+          <h3>Experience</h3>
+          <p>Visit our boutique for a private showing in your dedicated styling suite, accompanied by your personal stylist and Aura Lounge hospitality.</p>
+        </div>
+        <div class="step fade-in">
+          <h3>Refinement</h3>
+          <p>Alterations, final fittings, and delivery — we handle every detail until the moment your pieces arrive, perfectly finished.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BAND ── -->
+  <div class="cta-band fade-in" aria-label="Call to action">
+    <div class="container">
+      <h2>Ready to Begin Your Aura Archive Experience?</h2>
+      <p>Contact us today to schedule your complimentary style consultation.</p>
+      <a href="contact.html" class="btn btn-dark">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+          <p>A high-end fashion boutique curating contemporary couture, bridal collections, and luxury lifestyle experiences. Style is not what you wear — it is who you are.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="wedding.html">Wedding</a></li>
+            <li><a href="bar.html">Bar & Lounge</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="staff.html">Our Staff</a></li>
+            <li><a href="jobs.html">Careers</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reference.html">References</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact.html">123 Couture Lane, Sydney NSW 2000</a></li>
+            <li><a href="tel:+61291234567">+61 2 9123 4567</a></li>
+            <li><a href="mailto:hello@auraarchive.com.au">hello@auraarchive.com.au</a></li>
+          </ul>
+          <h4 style="margin-top:1.5rem;">Hours</h4>
+          <ul>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Mon–Sat: 10am – 7pm</span></li>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Sunday: 11am – 5pm</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p>
+                <!-- Source: Font Awesome social icons — https://fontawesome.com | Font Awesome Free Licence -->
+        <div class="social-icons" aria-label="Follow us on social media">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <div class="w3c-badges">
+          <a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener">
+            <img src="images/w3c-html5.png" alt="Valid HTML5 — W3C validation badge" width="88" height="31" />
+          </a>
+          <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener">
+            <img src="images/w3c-css.png" alt="Valid CSS — W3C CSS validation badge" width="88" height="31" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dining Menu — Aura Archive</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="shortcut icon" href="images/favicon.svg" />
+  <meta name="description" content="Explore the Aura Archive dining menu — artisan small plates, tasting menus, and curated food pairings served in The Aura Lounge and at private events." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .menu-hero-bg { background-image: url('images/menu-hero.jpg'); }
+
+    /* Menu category tabs */
+    .cat-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 3.5rem;
+      border: 1px solid rgba(28,28,28,0.15);
+      overflow-x: auto;
+    }
+    .cat-tab {
+      flex: 1;
+      min-width: 120px;
+      padding: 1rem 1.5rem;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: none;
+      border-right: 1px solid rgba(28,28,28,0.15);
+      background: transparent;
+      color: rgba(28,28,28,0.45);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .cat-tab:last-child { border-right: none; }
+    .cat-tab.active,
+    .cat-tab:hover { background: var(--charcoal); color: var(--gold); }
+
+    /* Menu section */
+    .menu-section { display: none; }
+    .menu-section.active { display: block; }
+
+    /* Menu items two-column */
+    .menu-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 4rem;
+    }
+    .menu-entry {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(28,28,28,0.08);
+    }
+    .menu-entry:last-child { border-bottom: none; }
+    .menu-entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.35rem;
+    }
+    .menu-entry-name {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      color: var(--charcoal);
+    }
+    .menu-entry-price {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .menu-entry-desc {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: #777;
+      line-height: 1.55;
+    }
+    .dietary-tags { margin-top: 0.4rem; display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .dtag {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border: 1px solid;
+    }
+    .dtag-vg  { color: #5a8a5a; border-color: #5a8a5a; }
+    .dtag-gf  { color: var(--espresso); border-color: var(--espresso); }
+    .dtag-df  { color: #8a6a3a; border-color: #8a6a3a; }
+    .dtag-sig { color: var(--gold); border-color: var(--gold); }
+
+    /* Tasting menu */
+    .tasting-menu {
+      background: var(--charcoal);
+      color: var(--ivory);
+      padding: 80px 0;
+    }
+    .tasting-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .tasting-menu-card {
+      border: 1px solid rgba(201,169,110,0.2);
+      padding: 2.5rem;
+    }
+    .tasting-menu-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+    .tasting-course {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(201,169,110,0.12);
+    }
+    .tasting-course:last-of-type { border-bottom: none; }
+    .course-num {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: rgba(201,169,110,0.3);
+      min-width: 30px;
+      line-height: 1;
+      padding-top: 2px;
+    }
+    .course-info h4 { font-size: 0.9rem; color: var(--ivory); margin-bottom: 0.2rem; }
+    .course-info p  { font-size: 0.78rem; font-weight: 300; opacity: 0.55; }
+    .tasting-price {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--gold);
+      margin: 1.25rem 0 0.25rem;
+    }
+    .tasting-note { font-size: 0.78rem; opacity: 0.5; }
+
+    /* Food photography strip */
+    .food-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+    }
+    .food-img {
+      height: 320px;
+      overflow: hidden;
+      position: relative;
+    }
+    .food-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.82);
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+    .food-img:hover img { transform: scale(1.05); filter: brightness(0.6); }
+    .food-caption {
+      position: absolute;
+      bottom: 1rem; left: 1rem;
+      color: var(--ivory);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* Chef's note */
+    .chef-note {
+      background: var(--espresso);
+      color: var(--ivory);
+      padding: 70px 0;
+    }
+    .chef-note-inner {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .chef-avatar {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .chef-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .chef-text blockquote {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+    .chef-text cite {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* Dietary key */
+    .dietary-key {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding: 1.25rem 0;
+      border-top: 1px solid rgba(28,28,28,0.1);
+      border-bottom: 1px solid rgba(28,28,28,0.1);
+      margin-bottom: 2.5rem;
+    }
+    .dk-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 500; }
+
+    @media (max-width: 900px) {
+      .menu-cols    { grid-template-columns: 1fr; gap: 0; }
+      .tasting-grid { grid-template-columns: 1fr; }
+      .food-strip   { grid-template-columns: 1fr 1fr; }
+      .chef-note-inner { grid-template-columns: 1fr; text-align: center; }
+      .chef-avatar { margin: 0 auto; }
+    }
+    @media (max-width: 600px) {
+      .food-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="events.html">Events</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="sports.html">Sports</a></li>
+          </ul>
+        </li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="wedding.html">Wedding</a></li>
+        <li><a href="bar.html">Bar</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="jobs.html">Careers</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="reference.html" class="btn-ref">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero" aria-label="Menu page hero">
+    <div class="hero-bg menu-hero-bg" role="img" aria-label="Artisan food plating — a luxury small plate dish with elegant garnish"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="section-label">The Aura Lounge Kitchen</span>
+        <h1>Food as<br><em>Couture</em></h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTRO ── -->
+  <section class="section" aria-labelledby="menu-intro">
+    <div class="container text-center">
+      <div class="fade-in">
+        <span class="section-label">Our Philosophy</span>
+        <h2 class="section-title" id="menu-intro">Crafted with Intention</h2>
+        <div class="divider"></div>
+        <p class="section-desc">At Aura Archive, we believe food is another form of creative expression. Our kitchen team, led by Executive Chef Ines Moreau, creates dishes that are as visually stunning as they are delicious — small plates designed to complement the Aura Lounge experience and celebrate seasonal Australian produce.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOD STRIP ── -->
+  <div class="food-strip" aria-label="Food photography">
+    <div class="food-img">
+      <img src="images/menu-1.jpg" alt="Artisan small plate — seared tuna with gold-leaf garnish and microherbs on dark slate" loading="lazy" />
+      <span class="food-caption">Small Plates</span>
+    </div>
+    <div class="food-img">
+      <img src="images/menu-2.jpg" alt="Elegant dessert plate — dark chocolate sphere with edible gold dust and berry coulis" loading="lazy" />
+      <span class="food-caption">Desserts</span>
+    </div>
+    <div class="food-img">
+      <img src="images/menu-3.jpg" alt="Cheese and charcuterie board with artisan crackers, honeycomb, and dried fruit" loading="lazy" />
+      <span class="food-caption">Grazing Boards</span>
+    </div>
+  </div>
+
+  <!-- ── MENU TABS ── -->
+  <section class="section" aria-labelledby="menu-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:2rem;">
+        <span class="section-label">What We Serve</span>
+        <h2 id="menu-heading">The Lounge Menu</h2>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Dietary key -->
+      <div class="dietary-key fade-in" aria-label="Dietary key">
+        <div class="dk-item"><span class="dtag dtag-vg">VG</span> Vegan</div>
+        <div class="dk-item"><span class="dtag dtag-gf">GF</span> Gluten Free</div>
+        <div class="dk-item"><span class="dtag dtag-df">DF</span> Dairy Free</div>
+        <div class="dk-item"><span class="dtag dtag-sig">★</span> Chef's Signature</div>
+      </div>
+
+      <div class="cat-tabs fade-in" role="tablist" aria-label="Menu categories">
+        <button class="cat-tab active" role="tab" onclick="switchMenu(this,'starters')">Starters</button>
+        <button class="cat-tab" role="tab" onclick="switchMenu(this,'small-plates')">Small Plates</button>
+        <button class="cat-tab" role="tab" onclick="switchMenu(this,'mains')">Mains</button>
+        <button class="cat-tab" role="tab" onclick="switchMenu(this,'desserts')">Desserts</button>
+        <button class="cat-tab" role="tab" onclick="switchMenu(this,'grazing')">Grazing Boards</button>
+      </div>
+
+      <!-- Starters -->
+      <div class="menu-section active fade-in" id="menu-starters">
+        <div class="menu-cols">
+          <div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Oysters Natural</span><span class="menu-entry-price">$6 each</span></div>
+              <p class="menu-entry-desc">Sydney rock oysters, mignonette dressing, lemon</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span><span class="dtag dtag-df">DF</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Sourdough &amp; Cultured Butter</span><span class="menu-entry-price">$14</span></div>
+              <p class="menu-entry-desc">Freshly baked sourdough, house cultured butter, Murray River salt</p>
+              <div class="dietary-tags"><span class="dtag dtag-sig">★</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Burrata &amp; Heirloom Tomato</span><span class="menu-entry-price">$22</span></div>
+              <p class="menu-entry-desc">Stracciatella burrata, heirloom tomatoes, aged balsamic, basil oil, grissini</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Tuna Tartare</span><span class="menu-entry-price">$28</span></div>
+              <p class="menu-entry-desc">Sashimi-grade tuna, avocado crème, pickled cucumber, sesame crisp, yuzu ponzu</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span><span class="dtag dtag-df">DF</span><span class="dtag dtag-sig">★</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Mushroom Arancini</span><span class="menu-entry-price">$18</span></div>
+              <p class="menu-entry-desc">Wild mushroom and truffle risotto balls, parmesan, house aioli</p>
+              <div class="dietary-tags"><span class="dtag dtag-vg">VG</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Charcuterie Selection</span><span class="menu-entry-price">$32</span></div>
+              <p class="menu-entry-desc">Prosciutto di Parma, soppressata, 24-month aged pecorino, cornichons, mostarda</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Small Plates -->
+      <div class="menu-section fade-in" id="menu-small-plates">
+        <div class="menu-cols">
+          <div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Kingfish Crudo</span><span class="menu-entry-price">$30</span></div>
+              <p class="menu-entry-desc">Hiramasa kingfish, blood orange, fennel, finger lime, dill oil</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span><span class="dtag dtag-df">DF</span><span class="dtag dtag-sig">★</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Duck Liver Parfait</span><span class="menu-entry-price">$26</span></div>
+              <p class="menu-entry-desc">Silky duck parfait, brioche toast, fig jam, micro herbs</p>
+              <div class="dietary-tags"><span class="dtag dtag-sig">★</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Whipped Ricotta Flatbread</span><span class="menu-entry-price">$20</span></div>
+              <p class="menu-entry-desc">House-made flatbread, whipped ricotta, roasted cherry tomatoes, chilli, honey</p>
+              <div class="dietary-tags"><span class="dtag dtag-vg">VG</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Wagyu Beef Sliders</span><span class="menu-entry-price">$34</span></div>
+              <p class="menu-entry-desc">MB8 wagyu patty, aged gruyère, truffle aioli, brioche, house pickles (2 per serve)</p>
+              <div class="dietary-tags"><span class="dtag dtag-sig">★</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Zucchini Flower Tempura</span><span class="menu-entry-price">$22</span></div>
+              <p class="menu-entry-desc">Tempura-fried zucchini flowers, ricotta filling, lemon zest, herb oil</p>
+              <div class="dietary-tags"><span class="dtag dtag-vg">VG</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Scallop &amp; Chorizo</span><span class="menu-entry-price">$36</span></div>
+              <p class="menu-entry-desc">Hand-dived scallops, Ibérico chorizo, cauliflower purée, caperberries (3 per serve)</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mains -->
+      <div class="menu-section fade-in" id="menu-mains">
+        <div class="menu-cols">
+          <div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Dry-Aged Sirloin</span><span class="menu-entry-price">$68</span></div>
+              <p class="menu-entry-desc">300g Blackmore's wagyu sirloin, 45-day dry-aged, béarnaise, bone marrow butter, hand-cut chips</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span><span class="dtag dtag-sig">★</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Barramundi en Papillote</span><span class="menu-entry-price">$52</span></div>
+              <p class="menu-entry-desc">Wild-caught barramundi, beurre blanc, baby fennel, capers, lemon, dill, served with chat potatoes</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Mushroom Risotto</span><span class="menu-entry-price">$42</span></div>
+              <p class="menu-entry-desc">Carnaroli risotto, wild mushroom medley, black truffle shavings, aged parmesan, truffle oil</p>
+              <div class="dietary-tags"><span class="dtag dtag-vg">VG</span><span class="dtag dtag-gf">GF</span><span class="dtag dtag-sig">★</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Roasted Duck Breast</span><span class="menu-entry-price">$58</span></div>
+              <p class="menu-entry-desc">Muscovy duck breast, cherry jus, celeriac purée, pickled cherries, pea shoots</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span><span class="dtag dtag-df">DF</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desserts -->
+      <div class="menu-section fade-in" id="menu-desserts">
+        <div class="menu-cols">
+          <div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Dark Chocolate Sphere</span><span class="menu-entry-price">$22</span></div>
+              <p class="menu-entry-desc">Valrhona 70% chocolate sphere, salted caramel core, warm chocolate sauce poured tableside, gold leaf</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span><span class="dtag dtag-sig">★</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Crème Brûlée</span><span class="menu-entry-price">$18</span></div>
+              <p class="menu-entry-desc">Classic vanilla bean crème brûlée, caramelised sugar crust, fresh raspberries</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Tiramisu</span><span class="menu-entry-price">$19</span></div>
+              <p class="menu-entry-desc">Classic Italian tiramisu, Mecca espresso, Kahlúa, mascarpone, Dutch cocoa</p>
+              <div class="dietary-tags"><span class="dtag dtag-sig">★</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Selection of Sorbets</span><span class="menu-entry-price">$16</span></div>
+              <p class="menu-entry-desc">Three scoops — seasonal flavours, ask your host today</p>
+              <div class="dietary-tags"><span class="dtag dtag-vg">VG</span><span class="dtag dtag-gf">GF</span><span class="dtag dtag-df">DF</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grazing Boards -->
+      <div class="menu-section fade-in" id="menu-grazing">
+        <div class="menu-cols">
+          <div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">The Archive Board</span><span class="menu-entry-price">$85</span></div>
+              <p class="menu-entry-desc">Our signature board — aged cheeses, charcuterie, seasonal fruit, honeycomb, candied walnuts, sourdough, lavosh. Serves 2–3.</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span><span class="dtag dtag-sig">★</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Cheese Board</span><span class="menu-entry-price">$52</span></div>
+              <p class="menu-entry-desc">Five artisan cheeses, quince paste, fig jam, toasted nuts, crispbread. Serves 2.</p>
+              <div class="dietary-tags"><span class="dtag dtag-vg">VG</span><span class="dtag dtag-gf">GF</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Charcuterie &amp; Antipasto</span><span class="menu-entry-price">$58</span></div>
+              <p class="menu-entry-desc">Prosciutto, salami, mortadella, olives, roasted peppers, artichokes, grissini. Serves 2.</p>
+              <div class="dietary-tags"><span class="dtag dtag-gf">GF</span><span class="dtag dtag-df">DF</span></div>
+            </div>
+            <div class="menu-entry">
+              <div class="menu-entry-header"><span class="menu-entry-name">Vegan Garden Board</span><span class="menu-entry-price">$48</span></div>
+              <p class="menu-entry-desc">Hummus, baba ganoush, whipped feta, roasted vegetables, za'atar flatbread, dukkah. Serves 2.</p>
+              <div class="dietary-tags"><span class="dtag dtag-vg">VG</span><span class="dtag dtag-gf">GF</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── TASTING MENU ── -->
+  <section class="tasting-menu" aria-labelledby="tasting-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:3rem;">
+        <span class="section-label">The Full Experience</span>
+        <h2 id="tasting-heading">Tasting Menus</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="tasting-grid fade-in">
+        <div class="tasting-menu-card">
+          <span class="section-label">Classic</span>
+          <h3>The Archive Experience</h3>
+          <p style="font-size:0.82rem; opacity:0.6; margin-bottom:1.5rem;">5 courses, paired with wines by the glass</p>
+          <div class="tasting-course"><span class="course-num">01</span><div class="course-info"><h4>Amuse-Bouche</h4><p>Chef's selection — seasonal &amp; surprise</p></div></div>
+          <div class="tasting-course"><span class="course-num">02</span><div class="course-info"><h4>Ocean Course</h4><p>Kingfish crudo or oysters natural</p></div></div>
+          <div class="tasting-course"><span class="course-num">03</span><div class="course-info"><h4>Land Course</h4><p>Duck liver parfait or wagyu tartare</p></div></div>
+          <div class="tasting-course"><span class="course-num">04</span><div class="course-info"><h4>Main</h4><p>Dry-aged sirloin or barramundi en papillote</p></div></div>
+          <div class="tasting-course"><span class="course-num">05</span><div class="course-info"><h4>Sweet Finale</h4><p>Chocolate sphere or crème brûlée</p></div></div>
+          <div class="tasting-price">$145 <span style="font-size:0.9rem; opacity:0.5;">/ person</span></div>
+          <p class="tasting-note">Wine pairing add $65 per person · Available Thu–Sun from 6pm</p>
+        </div>
+        <div class="tasting-menu-card">
+          <span class="section-label">Prestige</span>
+          <h3>The Couture Experience</h3>
+          <p style="font-size:0.82rem; opacity:0.6; margin-bottom:1.5rem;">7 courses, champagne &amp; sommelier wine pairings</p>
+          <div class="tasting-course"><span class="course-num">01</span><div class="course-info"><h4>Champagne Reception</h4><p>Billecart-Salmon with two amuse-bouches</p></div></div>
+          <div class="tasting-course"><span class="course-num">02</span><div class="course-info"><h4>Ocean</h4><p>Tuna tartare, yuzu, sesame crisp</p></div></div>
+          <div class="tasting-course"><span class="course-num">03</span><div class="course-info"><h4>Garden</h4><p>Zucchini flower tempura, ricotta</p></div></div>
+          <div class="tasting-course"><span class="course-num">04</span><div class="course-info"><h4>Sea</h4><p>Scallop &amp; Ibérico chorizo</p></div></div>
+          <div class="tasting-course"><span class="course-num">05</span><div class="course-info"><h4>Land</h4><p>Roasted duck breast, cherry jus</p></div></div>
+          <div class="tasting-course"><span class="course-num">06</span><div class="course-info"><h4>Cheese</h4><p>Artisan cheese selection, honeycomb</p></div></div>
+          <div class="tasting-course"><span class="course-num">07</span><div class="course-info"><h4>Sweet</h4><p>Dark chocolate sphere, gold leaf</p></div></div>
+          <div class="tasting-price">$240 <span style="font-size:0.9rem; opacity:0.5;">/ person</span></div>
+          <p class="tasting-note">Includes sommelier-selected wine &amp; Champagne pairings · Fri–Sat from 7pm · Advance booking essential</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CHEF'S NOTE ── -->
+  <div class="chef-note" aria-label="Chef's note">
+    <div class="container">
+      <div class="chef-note-inner fade-in">
+        <div class="chef-avatar">
+          <img src="images/staff-5.jpg" alt="Executive Chef Ines Moreau — portrait in the Aura Lounge kitchen" loading="lazy" />
+        </div>
+        <div class="chef-text">
+          <blockquote>"I design every dish the way a couturier approaches a garment — with meticulous attention to texture, proportion, and the story it tells on the plate. At Aura Archive, food is not sustenance. It is art."</blockquote>
+          <cite>— Ines Moreau, Executive Chef, The Aura Lounge</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <section class="section" style="text-align:center;" aria-label="Reserve call to action">
+    <div class="container fade-in">
+      <span class="section-label">Book Your Table</span>
+      <h2 style="margin-bottom:1rem;">Ready to Dine?</h2>
+      <div class="divider"></div>
+      <p style="max-width:480px; margin:0 auto 2rem; opacity:0.7;">Reservations recommended for all dining. Tasting menus require advance booking of at least 48 hours.</p>
+      <a href="bar.html#reserve" class="btn btn-dark">Reserve at the Aura Lounge</a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+          <p>A high-end fashion boutique curating contemporary couture, bridal collections, and luxury lifestyle experiences. Style is not what you wear — it is who you are.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="wedding.html">Wedding</a></li>
+            <li><a href="bar.html">Bar &amp; Lounge</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="staff.html">Our Staff</a></li>
+            <li><a href="jobs.html">Careers</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reference.html">References</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact.html">123 Couture Lane, Sydney NSW 2000</a></li>
+            <li><a href="tel:+61291234567">+61 2 9123 4567</a></li>
+            <li><a href="mailto:hello@auraarchive.com.au">hello@auraarchive.com.au</a></li>
+          </ul>
+          <h4 style="margin-top:1.5rem;">Kitchen Hours</h4>
+          <ul>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Thu–Sun: 12pm – 9pm</span></li>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Tasting menus: Fri–Sat from 7pm</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p>
+                <!-- Source: Font Awesome social icons — https://fontawesome.com | Font Awesome Free Licence -->
+        <div class="social-icons" aria-label="Follow us on social media">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <div class="w3c-badges">
+          <a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener">
+            <img src="images/w3c-html5.png" alt="Valid HTML5 — W3C validation badge" width="88" height="31" />
+          </a>
+          <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener">
+            <img src="images/w3c-css.png" alt="Valid CSS — W3C CSS validation badge" width="88" height="31" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function switchMenu(btn, id) {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('menu-' + id).classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashion Games &amp; Experiences — Aura Archive</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="shortcut icon" href="images/favicon.svg" />
+  <meta name="description" content="Explore Aura Archive's interactive fashion games, styling challenges, and digital experiences — where fashion meets play." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .games-hero-bg { background-image: url('images/games-hero.jpg'); }
+
+    /* Game feature cards */
+    .game-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+    .game-tile {
+      position: relative;
+      overflow: hidden;
+      min-height: 400px;
+      cursor: pointer;
+    }
+    .game-tile.tall { min-height: 804px; }
+    .game-tile img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.55);
+      transition: transform 0.65s ease, filter 0.65s ease;
+    }
+    .game-tile:hover img { transform: scale(1.06); filter: brightness(0.35); }
+    .game-tile-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+      color: var(--ivory);
+    }
+    .game-tile-content .section-label { margin-bottom: 0.5rem; }
+    .game-tile-content h2 { margin-bottom: 0.75rem; }
+    .game-tile-content p  { font-size: 0.9rem; font-weight: 300; opacity: 0; transform: translateY(10px); transition: all 0.4s ease; max-width: 380px; margin-bottom: 1.25rem; }
+    .game-tile-content .btn { opacity: 0; transform: translateY(10px); transition: all 0.4s ease 0.05s; align-self: flex-start; }
+    .game-tile:hover .game-tile-content p,
+    .game-tile:hover .game-tile-content .btn { opacity: 1; transform: translateY(0); }
+
+    /* How to play */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      counter-reset: howstep;
+    }
+    .how-card {
+      background: var(--ivory);
+      border: 1px solid rgba(28,28,28,0.1);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      counter-increment: howstep;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .how-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(0,0,0,0.1); }
+    .how-card::before {
+      content: counter(howstep, decimal-leading-zero);
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+    .how-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+    .how-card p  { font-size: 0.85rem; font-weight: 300; color: #555; }
+
+    /* Game list */
+    .game-list { display: flex; flex-direction: column; gap: 1px; }
+    .game-row {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+    }
+    .game-row:last-child { border-bottom: none; }
+    .game-row-img {
+      height: 80px;
+      overflow: hidden;
+    }
+    .game-row-img img { width: 100%; height: 100%; object-fit: cover; }
+    .game-row-info h4 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .game-row-info p  { font-size: 0.82rem; font-weight: 300; opacity: 0.65; }
+    .game-row-info .tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Leaderboard */
+    .leaderboard {
+      background: var(--charcoal);
+      color: var(--ivory);
+    }
+    .lb-table { width: 100%; border-collapse: collapse; }
+    .lb-table th {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(201,169,110,0.2);
+    }
+    .lb-table td {
+      padding: 1rem;
+      font-size: 0.9rem;
+      font-weight: 300;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .lb-table tr:hover td { background: rgba(201,169,110,0.05); }
+    .lb-rank { font-family: var(--font-heading); font-size: 1.2rem; color: var(--gold); }
+    .lb-score { font-weight: 600; color: var(--gold); }
+    .lb-medal { font-size: 1.1rem; }
+
+    /* CTA join */
+    .join-cta {
+      background: var(--gold);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .join-cta h2 { color: var(--charcoal); margin-bottom: 0.75rem; }
+    .join-cta p  { color: var(--espresso); margin-bottom: 2rem; font-weight: 400; max-width: 520px; margin-left:auto; margin-right:auto; }
+
+    @media (max-width: 900px) {
+      .game-showcase { grid-template-columns: 1fr; }
+      .game-tile.tall { min-height: 400px; }
+      .how-grid { grid-template-columns: 1fr 1fr; }
+      .game-row { grid-template-columns: 90px 1fr; }
+      .game-row > .btn { display: none; }
+    }
+    @media (max-width: 600px) {
+      .how-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html" class="active">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="events.html">Events</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="sports.html">Sports</a></li>
+          </ul>
+        </li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="wedding.html">Wedding</a></li>
+        <li><a href="bar.html">Bar</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="jobs.html">Careers</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="reference.html" class="btn-ref">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero" aria-label="Games hero">
+    <div class="hero-bg games-hero-bg" role="img" aria-label="Interactive digital fashion experience with vibrant displays"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="section-label">Play. Style. Win.</span>
+        <h1>Fashion Meets<br><em>Play</em></h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTRO ── -->
+  <section class="section" aria-labelledby="games-intro">
+    <div class="container text-center">
+      <div class="fade-in">
+        <span class="section-label">Interactive Experiences</span>
+        <h2 class="section-title" id="games-intro">Where Style Becomes a Sport</h2>
+        <div class="divider"></div>
+        <p class="section-desc">Fashion is not passive — it is a conversation, a competition, a game. At Aura Archive, we have created a suite of interactive experiences that challenge your eye, sharpen your instincts, and reward your style sensibility.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GAME SHOWCASE ── -->
+  <section aria-labelledby="game-showcase-heading">
+    <div style="margin-bottom:0.25rem; padding: 0 1.5rem; max-width:var(--max-width); margin-left:auto; margin-right:auto;">
+      <span class="section-label" id="game-showcase-heading">Featured Games</span>
+    </div>
+    <div class="game-showcase">
+      <div class="game-tile tall">
+        <img src="images/games-1.jpg"
+             alt="Virtual styling room with a digital wardrobe and colour-coordinated outfit options"
+             loading="lazy" />
+        <div class="game-tile-content">
+          <span class="section-label">Most Popular</span>
+          <h2>The Style Challenge</h2>
+          <p>Build a complete look from our current collection within a 3-minute timer. Judged on colour coordination, balance, and editorial impact. Compete against other members for weekly prizes.</p>
+          <a href="contact.html" class="btn btn-gold">Play Now</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <div class="game-tile">
+          <img src="images/games-2.jpg"
+               alt="Fashion quiz interface showing designer logo identification challenge"
+               loading="lazy" />
+          <div class="game-tile-content">
+            <span class="section-label">Knowledge</span>
+            <h2>Designer IQ</h2>
+            <p>Test your knowledge of the world's most iconic fashion houses. Identify designers by their signature silhouettes, runway pieces, and archive looks.</p>
+            <a href="contact.html" class="btn btn-gold">Take the Quiz</a>
+          </div>
+        </div>
+        <div class="game-tile">
+          <img src="images/games-3.jpg"
+               alt="Players at a fashion-themed board game night in a stylish lounge setting"
+               loading="lazy" />
+          <div class="game-tile-content">
+            <span class="section-label">In-Store</span>
+            <h2>Aura After Dark</h2>
+            <p>Our monthly in-store fashion game night. Teams compete in styling relays, trend forecasting, and a mystery garment challenge — all in the Aura Lounge.</p>
+            <a href="events.html" class="btn btn-gold">View Dates</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="section" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="section-label">Getting Started</span>
+        <h2 class="section-title" id="how-heading">How to Play</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="how-grid">
+        <div class="how-card fade-in">
+          <h3>Create Your Profile</h3>
+          <p>Sign up as an Aura Archive member and build your style profile — this personalises your game recommendations and tracks your progress.</p>
+        </div>
+        <div class="how-card fade-in">
+          <h3>Choose Your Challenge</h3>
+          <p>Browse our game library — from quick five-minute quizzes to competitive week-long styling tournaments with real prizes at stake.</p>
+        </div>
+        <div class="how-card fade-in">
+          <h3>Compete &amp; Connect</h3>
+          <p>Challenge other members, form style teams, and compete on our leaderboard. The higher you rank, the more exclusive your rewards.</p>
+        </div>
+        <div class="how-card fade-in">
+          <h3>Earn Aura Points</h3>
+          <p>Every game earns Aura Points redeemable for in-store credit, exclusive event invitations, and private styling sessions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GAME LIBRARY ── -->
+  <section class="section section--dark" aria-labelledby="library-heading">
+    <div class="container">
+      <div class="fade-in" style="margin-bottom:2.5rem;">
+        <span class="section-label">All Games</span>
+        <h2 id="library-heading">Game Library</h2>
+        <div class="divider divider--left"></div>
+      </div>
+      <div class="game-list fade-in">
+        <div class="game-row">
+          <div class="game-row-img">
+            <img src="images/games-1.jpg" alt="Style Challenge game thumbnail" loading="lazy" />
+          </div>
+          <div class="game-row-info">
+            <div class="tag">Live Now</div>
+            <h4>The Style Challenge</h4>
+            <p>Timed outfit building — 3 minutes, full collection access, editorial judging</p>
+          </div>
+          <a href="contact.html" class="btn btn-gold">Play</a>
+        </div>
+        <div class="game-row">
+          <div class="game-row-img">
+            <img src="images/games-2.jpg" alt="Designer IQ quiz thumbnail" loading="lazy" />
+          </div>
+          <div class="game-row-info">
+            <div class="tag">Quiz</div>
+            <h4>Designer IQ</h4>
+            <p>Identify designers by silhouette, logo, and archive pieces — 20 questions</p>
+          </div>
+          <a href="contact.html" class="btn btn-gold">Play</a>
+        </div>
+        <div class="game-row">
+          <div class="game-row-img">
+            <img src="images/games-3.jpg" alt="Trend Forecast game thumbnail" loading="lazy" />
+          </div>
+          <div class="game-row-info">
+            <div class="tag">Weekly</div>
+            <h4>Trend Forecast</h4>
+            <p>Predict which looks will dominate next season — community votes decide the winner</p>
+          </div>
+          <a href="contact.html" class="btn btn-gold">Play</a>
+        </div>
+        <div class="game-row">
+          <div class="game-row-img">
+            <img src="images/games-1.jpg" alt="Aura After Dark in-store game thumbnail" loading="lazy" />
+          </div>
+          <div class="game-row-info">
+            <div class="tag">In-Store</div>
+            <h4>Aura After Dark</h4>
+            <p>Monthly in-store team game night — styling relays, mystery garments, and more</p>
+          </div>
+          <a href="events.html" class="btn btn-gold">RSVP</a>
+        </div>
+        <div class="game-row">
+          <div class="game-row-img">
+            <img src="images/games-2.jpg" alt="Colour Code game thumbnail" loading="lazy" />
+          </div>
+          <div class="game-row-info">
+            <div class="tag">New</div>
+            <h4>Colour Code</h4>
+            <p>Match garments to Pantone palettes and build harmonious colour stories — beginner friendly</p>
+          </div>
+          <a href="contact.html" class="btn btn-gold">Play</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LEADERBOARD ── -->
+  <section class="section leaderboard" aria-labelledby="lb-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:2.5rem;">
+        <span class="section-label">Hall of Style</span>
+        <h2 id="lb-heading">This Month's Leaderboard</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="fade-in">
+        <table class="lb-table" aria-label="Monthly style leaderboard">
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Member</th>
+              <th scope="col">Games Played</th>
+              <th scope="col">Aura Points</th>
+              <th scope="col">Top Game</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="lb-rank">01</span> <span class="lb-medal">🥇</span></td>
+              <td>Isabelle M.</td>
+              <td>24</td>
+              <td class="lb-score">4,820 pts</td>
+              <td>Style Challenge</td>
+            </tr>
+            <tr>
+              <td><span class="lb-rank">02</span> <span class="lb-medal">🥈</span></td>
+              <td>James K.</td>
+              <td>19</td>
+              <td class="lb-score">3,960 pts</td>
+              <td>Designer IQ</td>
+            </tr>
+            <tr>
+              <td><span class="lb-rank">03</span> <span class="lb-medal">🥉</span></td>
+              <td>Priya S.</td>
+              <td>22</td>
+              <td class="lb-score">3,740 pts</td>
+              <td>Trend Forecast</td>
+            </tr>
+            <tr>
+              <td><span class="lb-rank">04</span></td>
+              <td>Luca R.</td>
+              <td>15</td>
+              <td class="lb-score">2,910 pts</td>
+              <td>Colour Code</td>
+            </tr>
+            <tr>
+              <td><span class="lb-rank">05</span></td>
+              <td>Naomi T.</td>
+              <td>17</td>
+              <td class="lb-score">2,680 pts</td>
+              <td>Style Challenge</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── JOIN CTA ── -->
+  <div class="join-cta fade-in" aria-label="Join the community call to action">
+    <div class="container">
+      <span class="section-label" style="color:var(--espresso);">Become a Member</span>
+      <h2>Ready to Play?</h2>
+      <p>Join the Aura Archive community today and start earning points, prizes, and exclusive access with every game you play.</p>
+      <a href="contact.html" class="btn btn-dark">Join Now — It's Free</a>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+          <p>A high-end fashion boutique curating contemporary couture, bridal collections, and luxury lifestyle experiences. Style is not what you wear — it is who you are.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="wedding.html">Wedding</a></li>
+            <li><a href="bar.html">Bar &amp; Lounge</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="staff.html">Our Staff</a></li>
+            <li><a href="jobs.html">Careers</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reference.html">References</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact.html">123 Couture Lane, Sydney NSW 2000</a></li>
+            <li><a href="tel:+61291234567">+61 2 9123 4567</a></li>
+            <li><a href="mailto:hello@auraarchive.com.au">hello@auraarchive.com.au</a></li>
+          </ul>
+          <h4 style="margin-top:1.5rem;">Hours</h4>
+          <ul>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Mon–Sat: 10am – 7pm</span></li>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Sunday: 11am – 5pm</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p>
+                <!-- Source: Font Awesome social icons — https://fontawesome.com | Font Awesome Free Licence -->
+        <div class="social-icons" aria-label="Follow us on social media">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <div class="w3c-badges">
+          <a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener">
+            <img src="images/w3c-html5.png" alt="Valid HTML5 — W3C validation badge" width="88" height="31" />
+          </a>
+          <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener">
+            <img src="images/w3c-css.png" alt="Valid CSS — W3C CSS validation badge" width="88" height="31" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

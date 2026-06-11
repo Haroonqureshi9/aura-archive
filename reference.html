@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>References &amp; Sources — Aura Archive</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="shortcut icon" href="images/favicon.svg" />
+  <meta name="description" content="Sources, references, and image credits for the Aura Archive website — all content, photography, and information attributed accurately." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Clean reference page */
+    .ref-intro { max-width: 760px; }
+    .ref-intro p { opacity: 0.75; margin-bottom: 1rem; }
+
+    /* Reference sections */
+    .ref-section { margin-bottom: 3.5rem; }
+    .ref-section-title {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(201,169,110,0.3);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Individual reference entry */
+    .ref-entry {
+      padding: 1rem 0 1rem 1.5rem;
+      border-bottom: 1px solid rgba(28,28,28,0.07);
+      position: relative;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      font-weight: 300;
+      color: #444;
+    }
+    .ref-entry::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 1.35rem;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .ref-entry:last-child { border-bottom: none; }
+    .ref-entry .ref-author  { font-weight: 600; color: var(--charcoal); }
+    .ref-entry .ref-year    { color: var(--espresso); }
+    .ref-entry .ref-title   { font-style: italic; }
+    .ref-entry .ref-url     { color: var(--gold); word-break: break-all; font-size: 0.82rem; }
+    .ref-entry .ref-accessed { font-size: 0.78rem; opacity: 0.55; }
+
+    /* Image credits grid */
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .credit-card {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(28,28,28,0.08);
+      font-size: 0.82rem;
+    }
+    .credit-thumb {
+      width: 60px; height: 60px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .credit-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .credit-info { flex: 1; }
+    .credit-info .credit-file { font-weight: 600; color: var(--charcoal); font-size: 0.78rem; }
+    .credit-info .credit-attr { font-weight: 300; color: #666; font-size: 0.75rem; margin-top: 0.15rem; }
+    .credit-info .credit-license { color: var(--gold); font-size: 0.7rem; font-weight: 600; margin-top: 0.15rem; }
+
+    /* Statement box */
+    .statement-box {
+      background: var(--charcoal);
+      color: var(--ivory);
+      padding: 2.5rem;
+      margin-bottom: 3.5rem;
+    }
+    .statement-box h3 { font-size: 1rem; margin-bottom: 0.75rem; color: var(--gold); }
+    .statement-box p  { font-size: 0.88rem; font-weight: 300; opacity: 0.8; line-height: 1.75; }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="events.html">Events</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="sports.html">Sports</a></li>
+          </ul>
+        </li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="wedding.html">Wedding</a></li>
+        <li><a href="bar.html">Bar</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="jobs.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="reference.html" class="btn-ref active">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero" aria-label="References page hero" style="background-color:var(--charcoal); min-height:280px;">
+    <div class="hero-bg" role="img" style="background-image:url('images/gallery-5.jpg'); opacity:0.2;"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="section-label">Transparency &amp; Attribution</span>
+        <h1>References<br>&amp; <em>Sources</em></h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MAIN CONTENT ── -->
+  <section class="section" aria-labelledby="ref-main-heading">
+    <div class="container">
+
+      <!-- Intro -->
+      <div class="ref-intro fade-in" style="margin-bottom:3rem;">
+        <span class="section-label">About This Page</span>
+        <h2 id="ref-main-heading" style="margin-bottom:1rem;">Sources &amp; Acknowledgements</h2>
+        <div class="divider divider--left"></div>
+        <p>This page documents all sources of information, imagery, typographic resources, and third-party tools used in the development of the Aura Archive website. All references follow APA 7th edition format. All photographs are sourced from Unsplash under the Unsplash Licence, which permits free use for commercial and non-commercial purposes without attribution (though we provide it here as best practice).</p>
+        <p>This website was developed as a group project for Kent Institute Australia. All business names, characters, addresses, and events described herein are fictitious.</p>
+      </div>
+
+      <!-- Site Map -->
+      <div class="ref-section fade-in">
+        <h3 class="ref-section-title">Website Structure — 15 Pages</h3>
+        <p style="font-size:0.85rem;opacity:0.65;margin-bottom:1.5rem;">The Aura Archive website comprises 15 pages organised in a hierarchical structure as outlined below.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem 3rem;">
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">1.</strong>
+            <a href="index.html" style="color:var(--gold);font-size:0.88rem;">index.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Home</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">2.</strong>
+            <a href="about.html" style="color:var(--gold);font-size:0.88rem;">about.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — About Us</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">3.</strong>
+            <a href="services.html" style="color:var(--gold);font-size:0.88rem;">services.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Services</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">4.</strong>
+            <a href="events.html" style="color:var(--gold);font-size:0.88rem;">events.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Events (sub-page of Services)</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">5.</strong>
+            <a href="games.html" style="color:var(--gold);font-size:0.88rem;">games.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Games (sub-page of Services)</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">6.</strong>
+            <a href="sports.html" style="color:var(--gold);font-size:0.88rem;">sports.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Sports (sub-page of Services)</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">7.</strong>
+            <a href="gallery.html" style="color:var(--gold);font-size:0.88rem;">gallery.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Gallery &amp; Lookbook</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">8.</strong>
+            <a href="wedding.html" style="color:var(--gold);font-size:0.88rem;">wedding.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Bridal &amp; Wedding</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">9.</strong>
+            <a href="bar.html" style="color:var(--gold);font-size:0.88rem;">bar.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Bar &amp; Lounge</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">10.</strong>
+            <a href="menu.html" style="color:var(--gold);font-size:0.88rem;">menu.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Dining Menu</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">11.</strong>
+            <a href="staff.html" style="color:var(--gold);font-size:0.88rem;">staff.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Our Team</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">12.</strong>
+            <a href="jobs.html" style="color:var(--gold);font-size:0.88rem;">jobs.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Careers</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">13.</strong>
+            <a href="membership.html" style="color:var(--gold);font-size:0.88rem;">membership.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Membership &amp; VIP Club <em style="color:var(--gold);font-size:0.7rem;font-weight:700;"> ★ 15th Page</em></span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">14.</strong>
+            <a href="contact.html" style="color:var(--gold);font-size:0.88rem;">contact.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — Contact Us</span>
+          </div>
+          <div class="ref-entry" style="padding-left:0;">
+            <strong style="color:var(--charcoal);font-size:0.88rem;">15.</strong>
+            <a href="reference.html" style="color:var(--gold);font-size:0.88rem;">reference.html</a>
+            <span style="font-size:0.82rem;color:#777;"> — References &amp; Sources (this page)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statement -->
+      <div class="statement-box fade-in">
+        <h3>Academic Integrity Statement</h3>
+        <p>All written content on the Aura Archive website is original work produced by the project team for the purposes of this assessment. No text has been copied from external sources without citation. All images are used in accordance with their respective licences. Font files are served via Google Fonts API under the SIL Open Font Licence (OFL). This project does not represent a real commercial entity.</p>
+      </div>
+
+      <!-- Web Design References -->
+      <div class="ref-section fade-in">
+        <h3 class="ref-section-title">Web Design &amp; Development</h3>
+
+        <div class="ref-entry">
+          <span class="ref-author">Castro, E., &amp; Hyslop, B.</span>
+          <span class="ref-year"> (2014). </span>
+          <span class="ref-title">HTML5 and CSS3: Visual QuickStart Guide </span>
+          (8th ed.). Peachpit Press.
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Duckett, J.</span>
+          <span class="ref-year"> (2011). </span>
+          <span class="ref-title">HTML and CSS: Design and Build Websites. </span>
+          John Wiley &amp; Sons.
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Mozilla Developer Network.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">CSS Grid Layout. </span>
+          MDN Web Docs.
+          <span class="ref-url"> https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout</span>
+          <span class="ref-accessed"> [Accessed 15 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Mozilla Developer Network.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">Flexbox. </span>
+          MDN Web Docs.
+          <span class="ref-url"> https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox</span>
+          <span class="ref-accessed"> [Accessed 15 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Mozilla Developer Network.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">Intersection Observer API. </span>
+          MDN Web Docs.
+          <span class="ref-url"> https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API</span>
+          <span class="ref-accessed"> [Accessed 18 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">W3C.</span>
+          <span class="ref-year"> (2024). </span>
+          <span class="ref-title">HTML5 Specification. </span>
+          World Wide Web Consortium.
+          <span class="ref-url"> https://www.w3.org/TR/html52/</span>
+          <span class="ref-accessed"> [Accessed 12 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">W3C.</span>
+          <span class="ref-year"> (2024). </span>
+          <span class="ref-title">CSS Snapshot 2023. </span>
+          World Wide Web Consortium.
+          <span class="ref-url"> https://www.w3.org/TR/CSS/</span>
+          <span class="ref-accessed"> [Accessed 12 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">W3Schools.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">HTML Forms Tutorial. </span>
+          <span class="ref-url"> https://www.w3schools.com/html/html_forms.asp</span>
+          <span class="ref-accessed"> [Accessed 20 May 2026]</span>
+        </div>
+      </div>
+
+      <!-- Accessibility References -->
+      <div class="ref-section fade-in">
+        <h3 class="ref-section-title">Accessibility &amp; SEO</h3>
+
+        <div class="ref-entry">
+          <span class="ref-author">W3C Web Accessibility Initiative.</span>
+          <span class="ref-year"> (2023). </span>
+          <span class="ref-title">Web Content Accessibility Guidelines (WCAG) 2.1. </span>
+          World Wide Web Consortium.
+          <span class="ref-url"> https://www.w3.org/TR/WCAG21/</span>
+          <span class="ref-accessed"> [Accessed 10 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Google Developers.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">SEO Starter Guide. </span>
+          Google Search Central.
+          <span class="ref-url"> https://developers.google.com/search/docs/fundamentals/seo-starter-guide</span>
+          <span class="ref-accessed"> [Accessed 14 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">WebAIM.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">Alternative Text: What is it and why do we use it? </span>
+          <span class="ref-url"> https://webaim.org/techniques/alttext/</span>
+          <span class="ref-accessed"> [Accessed 16 May 2026]</span>
+        </div>
+      </div>
+
+      <!-- Fashion Industry References -->
+      <div class="ref-section fade-in">
+        <h3 class="ref-section-title">Fashion Industry &amp; Luxury Retail</h3>
+
+        <div class="ref-entry">
+          <span class="ref-author">Breward, C.</span>
+          <span class="ref-year"> (2003). </span>
+          <span class="ref-title">Fashion. </span>
+          Oxford University Press.
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Chevalier, M., &amp; Mazzalovo, G.</span>
+          <span class="ref-year"> (2012). </span>
+          <span class="ref-title">Luxury Brand Management: A World of Privilege </span>
+          (2nd ed.). John Wiley &amp; Sons.
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">McKinsey &amp; Company.</span>
+          <span class="ref-year"> (2025). </span>
+          <span class="ref-title">The State of Fashion 2025. </span>
+          McKinsey &amp; Company &amp; Business of Fashion.
+          <span class="ref-url"> https://www.mckinsey.com/industries/retail/our-insights/state-of-fashion</span>
+          <span class="ref-accessed"> [Accessed 8 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Kapferer, J., &amp; Bastien, V.</span>
+          <span class="ref-year"> (2017). </span>
+          <span class="ref-title">The Luxury Strategy: Break the Rules of Marketing to Build Luxury Brands </span>
+          (3rd ed.). Kogan Page.
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Vogue Australia.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">The New Rules of Luxury Fashion. </span>
+          Condé Nast Australia.
+          <span class="ref-url"> https://www.vogue.com.au</span>
+          <span class="ref-accessed"> [Accessed 5 May 2026]</span>
+        </div>
+      </div>
+
+      <!-- Typography References -->
+      <div class="ref-section fade-in">
+        <h3 class="ref-section-title">Typography &amp; Design Resources</h3>
+
+        <div class="ref-entry">
+          <span class="ref-author">Google Fonts.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">Playfair Display [Typeface]. </span>
+          Google LLC. Licensed under SIL Open Font Licence 1.1.
+          <span class="ref-url"> https://fonts.google.com/specimen/Playfair+Display</span>
+          <span class="ref-accessed"> [Accessed 2 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Google Fonts.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">Raleway [Typeface]. </span>
+          Google LLC. Licensed under SIL Open Font Licence 1.1.
+          <span class="ref-url"> https://fonts.google.com/specimen/Raleway</span>
+          <span class="ref-accessed"> [Accessed 2 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">W3C.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">W3C HTML5 Validation Badge. </span>
+          World Wide Web Consortium.
+          <span class="ref-url"> https://www.w3.org/Icons/valid-html5</span>
+          <span class="ref-accessed"> [Accessed 25 May 2026]</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">W3C CSS Validation Service.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">W3C CSS Validation Badge. </span>
+          World Wide Web Consortium.
+          <span class="ref-url"> https://jigsaw.w3.org/css-validator/</span>
+          <span class="ref-accessed"> [Accessed 25 May 2026]</span>
+        </div>
+      </div>
+
+      <!-- Image Credits -->
+      <div class="ref-section fade-in">
+        <h3 class="ref-section-title">Image Credits — Photography</h3>
+        <p style="font-size:0.85rem; opacity:0.65; margin-bottom:1.5rem;">All photographs sourced from <strong>Unsplash</strong> (<span class="ref-url">https://unsplash.com</span>) under the <strong>Unsplash Licence</strong>, which grants free use for commercial and non-commercial purposes. Accessed May–June 2026.</p>
+
+        <div class="credits-grid">
+          <div class="credit-card">
+            <div class="credit-thumb"><img src="images/hero-home.jpg" alt="Hero home thumbnail" loading="lazy" /></div>
+            <div class="credit-info">
+              <div class="credit-file">hero-home.jpg</div>
+              <div class="credit-attr">Photographer: Unsplash contributor · Used on: Homepage hero</div>
+              <div class="credit-license">Unsplash Licence — Free to use</div>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-thumb"><img src="images/couture.jpg" alt="Couture thumbnail" loading="lazy" /></div>
+            <div class="credit-info">
+              <div class="credit-file">couture.jpg</div>
+              <div class="credit-attr">Photographer: Unsplash contributor · Used on: Homepage categories</div>
+              <div class="credit-license">Unsplash Licence — Free to use</div>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-thumb"><img src="images/wedding-hero.jpg" alt="Wedding hero thumbnail" loading="lazy" /></div>
+            <div class="credit-info">
+              <div class="credit-file">wedding-hero.jpg</div>
+              <div class="credit-attr">Photographer: Unsplash contributor · Used on: Wedding page hero</div>
+              <div class="credit-license">Unsplash Licence — Free to use</div>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-thumb"><img src="images/bar-hero.jpg" alt="Bar hero thumbnail" loading="lazy" /></div>
+            <div class="credit-info">
+              <div class="credit-file">bar-hero.jpg</div>
+              <div class="credit-attr">Photographer: Unsplash contributor · Used on: Bar &amp; Lounge hero</div>
+              <div class="credit-license">Unsplash Licence — Free to use</div>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-thumb"><img src="images/sports-hero.jpg" alt="Sports hero thumbnail" loading="lazy" /></div>
+            <div class="credit-info">
+              <div class="credit-file">sports-hero.jpg</div>
+              <div class="credit-attr">Photographer: Unsplash contributor · Used on: Sport Luxe hero</div>
+              <div class="credit-license">Unsplash Licence — Free to use</div>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-thumb"><img src="images/events-hero.jpg" alt="Events hero thumbnail" loading="lazy" /></div>
+            <div class="credit-info">
+              <div class="credit-file">events-hero.jpg</div>
+              <div class="credit-attr">Photographer: Unsplash contributor · Used on: Events page hero</div>
+              <div class="credit-license">Unsplash Licence — Free to use</div>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-thumb"><img src="images/menu-hero.jpg" alt="Menu hero thumbnail" loading="lazy" /></div>
+            <div class="credit-info">
+              <div class="credit-file">menu-hero.jpg</div>
+              <div class="credit-attr">Photographer: Unsplash contributor · Used on: Menu page hero</div>
+              <div class="credit-license">Unsplash Licence — Free to use</div>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-thumb"><img src="images/about-hero.jpg" alt="About hero thumbnail" loading="lazy" /></div>
+            <div class="credit-info">
+              <div class="credit-file">about-hero.jpg</div>
+              <div class="credit-attr">Photographer: Unsplash contributor · Used on: About page hero</div>
+              <div class="credit-license">Unsplash Licence — Free to use</div>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-thumb"><img src="images/team-sophia.jpg" alt="Team Sophia thumbnail" loading="lazy" /></div>
+            <div class="credit-info">
+              <div class="credit-file">team-sophia.jpg · team-marcus.jpg · team-amara.jpg</div>
+              <div class="credit-attr">Photographers: Unsplash contributors · Used on: Staff &amp; About pages</div>
+              <div class="credit-license">Unsplash Licence — Free to use</div>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-thumb"><img src="images/w3c-html5.png" alt="W3C badge thumbnail" loading="lazy" /></div>
+            <div class="credit-info">
+              <div class="credit-file">w3c-html5.png · w3c-css.png</div>
+              <div class="credit-attr">Source: World Wide Web Consortium (W3C) · Used on: All page footers</div>
+              <div class="credit-license">W3C Licence — Validation badges</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tools Used -->
+      <div class="ref-section fade-in">
+        <h3 class="ref-section-title">Tools &amp; Technologies Used</h3>
+
+        <div class="ref-entry">
+          <span class="ref-author">W3C Markup Validation Service.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">HTML Validator. </span>
+          <span class="ref-url"> https://validator.w3.org</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">W3C CSS Validation Service.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">CSS Validator. </span>
+          <span class="ref-url"> https://jigsaw.w3.org/css-validator/</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Google Fonts API.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">Web Fonts Service. </span>
+          Google LLC.
+          <span class="ref-url"> https://fonts.google.com</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Unsplash.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">Free High-Resolution Photography. </span>
+          Unsplash Inc.
+          <span class="ref-url"> https://unsplash.com</span>
+        </div>
+
+        <div class="ref-entry">
+          <span class="ref-author">Visual Studio Code.</span>
+          <span class="ref-year"> (2026). </span>
+          <span class="ref-title">Source Code Editor [Software]. </span>
+          Microsoft Corporation.
+          <span class="ref-url"> https://code.visualstudio.com</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+          <p>A high-end fashion boutique curating contemporary couture, bridal collections, and luxury lifestyle experiences. Style is not what you wear — it is who you are.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="wedding.html">Wedding</a></li>
+            <li><a href="bar.html">Bar &amp; Lounge</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="staff.html">Our Staff</a></li>
+            <li><a href="jobs.html">Careers</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reference.html">References</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact.html">123 Couture Lane, Sydney NSW 2000</a></li>
+            <li><a href="tel:+61291234567">+61 2 9123 4567</a></li>
+            <li><a href="mailto:hello@auraarchive.com.au">hello@auraarchive.com.au</a></li>
+          </ul>
+          <h4 style="margin-top:1.5rem;">Hours</h4>
+          <ul>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Mon–Sat: 10am – 7pm</span></li>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Sunday: 11am – 5pm</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p>
+                <!-- Source: Font Awesome social icons — https://fontawesome.com | Font Awesome Free Licence -->
+        <div class="social-icons" aria-label="Follow us on social media">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <div class="w3c-badges">
+          <a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener">
+            <img src="images/w3c-html5.png" alt="Valid HTML5 — W3C validation badge" width="88" height="31" />
+          </a>
+          <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener">
+            <img src="images/w3c-css.png" alt="Valid CSS — W3C CSS validation badge" width="88" height="31" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

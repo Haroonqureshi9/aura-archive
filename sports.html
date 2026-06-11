@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sport Luxe Collection — Aura Archive</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="shortcut icon" href="images/favicon.svg" />
+  <meta name="description" content="Aura Archive's Sport Luxe division — where high performance meets high fashion. Discover luxury athleisure, activewear, and sport-inspired couture." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .sports-hero-bg { background-image: url('images/sports-hero.jpg'); }
+
+    /* Hero full-height for sports */
+    .sports-hero {
+      height: 100vh;
+      min-height: 600px;
+    }
+
+    /* Collection grid */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .collection-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--charcoal);
+    }
+    .collection-item-img {
+      height: 380px;
+      overflow: hidden;
+    }
+    .collection-item-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.85);
+      transition: transform 0.65s ease, filter 0.65s ease;
+    }
+    .collection-item:hover .collection-item-img img { transform: scale(1.06); filter: brightness(0.65); }
+    .collection-item-body { padding: 1.5rem; background: var(--ivory); }
+    .collection-item-body h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .collection-item-body .price {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .collection-item-body p { font-size: 0.82rem; font-weight: 300; color: #666; margin-top: 0.3rem; }
+
+    /* Sport categories strip */
+    .sport-cats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--charcoal);
+    }
+    .sport-cat-item {
+      background: var(--espresso);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      color: var(--ivory);
+      transition: background 0.35s ease;
+      cursor: pointer;
+    }
+    .sport-cat-item:hover { background: var(--charcoal); }
+    .sport-cat-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .sport-cat-item h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+    .sport-cat-item p  { font-size: 0.8rem; font-weight: 300; opacity: 0.65; }
+
+    /* Feature split */
+    .sports-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+    }
+    .sports-feature-img { overflow: hidden; }
+    .sports-feature-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s ease; }
+    .sports-feature-img:hover img { transform: scale(1.04); }
+    .sports-feature-text {
+      padding: 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .sports-feature-text.dark { background: var(--charcoal); color: var(--ivory); }
+    .sports-feature-text.espresso { background: var(--espresso); color: var(--ivory); }
+    .sports-feature-text p { opacity: 0.8; margin-bottom: 1rem; }
+    .sports-feature-text ul {
+      margin: 0.75rem 0 1.5rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .sports-feature-text ul li {
+      font-size: 0.88rem; font-weight: 300; opacity: 0.8;
+      padding-left: 1.2rem; position: relative;
+    }
+    .sports-feature-text ul li::before {
+      content: '—'; position: absolute; left: 0;
+      color: var(--gold); font-size: 0.75rem;
+    }
+
+    /* Specs / tech table */
+    .specs-table { width: 100%; border-collapse: collapse; }
+    .specs-table th {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(201,169,110,0.2);
+    }
+    .specs-table td {
+      padding: 1rem;
+      font-size: 0.88rem;
+      font-weight: 300;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: var(--ivory);
+    }
+    .specs-table tr:hover td { background: rgba(201,169,110,0.05); }
+    .spec-check { color: var(--gold); font-size: 1rem; }
+
+    /* Performance stats */
+    .perf-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .perf-stat-num {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .perf-stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+    .perf-stat-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      opacity: 0.5;
+      margin-top: 0.4rem;
+    }
+
+    @media (max-width: 900px) {
+      .collection-grid { grid-template-columns: 1fr 1fr; }
+      .sport-cats { grid-template-columns: 1fr 1fr; }
+      .sports-feature { grid-template-columns: 1fr; }
+      .sports-feature-text { padding: 3rem 2rem; }
+      .perf-stats { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 600px) {
+      .collection-grid { grid-template-columns: 1fr; }
+      .sport-cats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html" class="active">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="events.html">Events</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="sports.html">Sports</a></li>
+          </ul>
+        </li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="wedding.html">Wedding</a></li>
+        <li><a href="bar.html">Bar</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="jobs.html">Careers</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="reference.html" class="btn-ref">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── FULL HERO ── -->
+  <section class="hero sports-hero" aria-label="Sport Luxe hero">
+    <div class="hero-bg sports-hero-bg" role="img" aria-label="Athlete in luxury athleisure wear in a minimalist outdoor setting"></div>
+    <div class="hero-content">
+      <span class="section-label">Sport Luxe Division</span>
+      <h1>Performance.<br>Precision.<br><em>Prestige.</em></h1>
+      <p>Where the discipline of sport meets the artistry of couture. Engineered for the elite.</p>
+      <div class="hero-cta">
+        <a href="#collection" class="btn btn-gold">Shop the Collection</a>
+        <a href="contact.html" class="btn btn-outline">Book a Fitting</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SPORT CATEGORIES ── -->
+  <div class="sport-cats" aria-label="Sport categories">
+    <div class="sport-cat-item fade-in">
+      <span class="sport-cat-icon" aria-hidden="true">◈</span>
+      <h3>Running &amp; Track</h3>
+      <p>Precision-cut performance pieces for the serious runner</p>
+    </div>
+    <div class="sport-cat-item fade-in">
+      <span class="sport-cat-icon" aria-hidden="true">◎</span>
+      <h3>Studio &amp; Yoga</h3>
+      <p>Elevated essentials for the mindful movement practice</p>
+    </div>
+    <div class="sport-cat-item fade-in">
+      <span class="sport-cat-icon" aria-hidden="true">✦</span>
+      <h3>Court &amp; Club</h3>
+      <p>Luxury tennis, golf, and equestrian-inspired collections</p>
+    </div>
+    <div class="sport-cat-item fade-in">
+      <span class="sport-cat-icon" aria-hidden="true">⬡</span>
+      <h3>Urban Athleisure</h3>
+      <p>From the gym to the gallery — effortlessly transitional</p>
+    </div>
+  </div>
+
+  <!-- ── COLLECTION GRID ── -->
+  <section class="section" id="collection" aria-labelledby="collection-heading">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="section-label">SS 2026</span>
+        <h2 class="section-title" id="collection-heading">The Sport Luxe Collection</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="collection-grid">
+
+        <article class="collection-item fade-in">
+          <div class="collection-item-img">
+            <img src="images/sports-1.jpg"
+                 alt="Luxury running shoes in cream leather with gold detailing, displayed against charcoal background"
+                 loading="lazy" />
+          </div>
+          <div class="collection-item-body">
+            <p class="card-label">Footwear</p>
+            <h3>The Archive Runner</h3>
+            <p>Italian leather upper, carbon-fibre sole, hand-stitched detailing</p>
+            <div class="price">From $680</div>
+          </div>
+        </article>
+
+        <article class="collection-item fade-in">
+          <div class="collection-item-img">
+            <img src="images/sports-2.jpg"
+                 alt="Model in a tailored luxury gym set in charcoal and champagne gold tones"
+                 loading="lazy" />
+          </div>
+          <div class="collection-item-body">
+            <p class="card-label">Sets</p>
+            <h3>Couture Active Set</h3>
+            <p>Four-way stretch, moisture-wicking, seamless sculpting technology</p>
+            <div class="price">From $420</div>
+          </div>
+        </article>
+
+        <article class="collection-item fade-in">
+          <div class="collection-item-img">
+            <img src="images/sports-3.jpg"
+                 alt="Luxury track jacket in deep espresso with champagne gold zip and logo"
+                 loading="lazy" />
+          </div>
+          <div class="collection-item-body">
+            <p class="card-label">Outerwear</p>
+            <h3>The Prestige Track Jacket</h3>
+            <p>Recycled cashmere blend, YKK gold zip, embroidered Archive crest</p>
+            <div class="price">From $895</div>
+          </div>
+        </article>
+
+        <article class="collection-item fade-in">
+          <div class="collection-item-img">
+            <img src="images/sports-2.jpg"
+                 alt="Luxury yoga leggings in deep charcoal with subtle gold waistband"
+                 loading="lazy" />
+          </div>
+          <div class="collection-item-body">
+            <p class="card-label">Bottoms</p>
+            <h3>Sculpt Luxe Legging</h3>
+            <p>High-compression, 7-way stretch, sculpting panels, squat-proof guarantee</p>
+            <div class="price">From $240</div>
+          </div>
+        </article>
+
+        <article class="collection-item fade-in">
+          <div class="collection-item-img">
+            <img src="images/sports-1.jpg"
+                 alt="Court tennis dress in ivory with espresso trim, elegant and athletic"
+                 loading="lazy" />
+          </div>
+          <div class="collection-item-body">
+            <p class="card-label">Court</p>
+            <h3>The Court Dress</h3>
+            <p>UV-protected, built-in shorts, pleated skirt, dry-fast fabric</p>
+            <div class="price">From $360</div>
+          </div>
+        </article>
+
+        <article class="collection-item fade-in">
+          <div class="collection-item-img">
+            <img src="images/sports-3.jpg"
+                 alt="Sport luxe accessories flat lay including gym bag, water bottle, and headband"
+                 loading="lazy" />
+          </div>
+          <div class="collection-item-body">
+            <p class="card-label">Accessories</p>
+            <h3>The Archive Sport Kit</h3>
+            <p>Leather gym bag, gold-finish water bottle, cashmere headband — the full set</p>
+            <div class="price">From $580</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURE SPLIT: TECHNOLOGY ── -->
+  <div class="sports-feature" aria-label="Performance technology feature">
+    <div class="sports-feature-img">
+      <img src="images/sports-2.jpg"
+           alt="Close-up of luxury activewear fabric technology showing compression weave"
+           loading="lazy" />
+    </div>
+    <div class="sports-feature-text dark fade-in">
+      <span class="section-label">The Technology</span>
+      <h2>Engineered for the Elite</h2>
+      <div class="divider divider--left"></div>
+      <p>Every Aura Archive Sport Luxe garment is built from the ground up with performance in mind. We partner with the world's leading technical fabric houses to ensure that our collections don't just look extraordinary — they perform at the highest level.</p>
+      <ul>
+        <li>AeroWeave™ four-way stretch technology</li>
+        <li>Silverion antimicrobial fibre treatment</li>
+        <li>Thermoregulation panels for temperature control</li>
+        <li>UPF 50+ UV protection on all outdoor pieces</li>
+        <li>Recycled ocean-plastic base fabrics</li>
+      </ul>
+      <a href="contact.html" class="btn btn-gold" style="align-self:flex-start;">Book a Fitting</a>
+    </div>
+  </div>
+
+  <!-- ── PERFORMANCE STATS ── -->
+  <section class="section section--espresso" aria-labelledby="perf-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:3rem;">
+        <span class="section-label">By the Numbers</span>
+        <h2 id="perf-heading">Built to Perform</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="perf-stats">
+        <div class="fade-in">
+          <div class="perf-stat-num">4×</div>
+          <div class="perf-stat-label">Stretch Range</div>
+          <div class="perf-stat-desc">Full 360° mobility in every direction</div>
+        </div>
+        <div class="fade-in">
+          <div class="perf-stat-num">UPF50</div>
+          <div class="perf-stat-label">UV Protection</div>
+          <div class="perf-stat-desc">Maximum sun protection for outdoor sport</div>
+        </div>
+        <div class="fade-in">
+          <div class="perf-stat-num">72H</div>
+          <div class="perf-stat-label">Freshness Guarantee</div>
+          <div class="perf-stat-desc">Silverion antimicrobial keeps you fresh longer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TECH SPECS TABLE ── -->
+  <section class="section section--dark" aria-labelledby="specs-heading">
+    <div class="container">
+      <div class="fade-in" style="margin-bottom:2.5rem;">
+        <span class="section-label">Fabric Technology</span>
+        <h2 id="specs-heading">Material Specifications</h2>
+        <div class="divider divider--left"></div>
+      </div>
+      <div class="fade-in" style="overflow-x:auto;">
+        <table class="specs-table" aria-label="Sport Luxe fabric technology specifications">
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Archive Runner</th>
+              <th scope="col">Active Set</th>
+              <th scope="col">Track Jacket</th>
+              <th scope="col">Court Dress</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>4-Way Stretch</td>
+              <td><span class="spec-check">✦</span></td>
+              <td><span class="spec-check">✦</span></td>
+              <td><span class="spec-check">✦</span></td>
+              <td><span class="spec-check">✦</span></td>
+            </tr>
+            <tr>
+              <td>Moisture-Wicking</td>
+              <td><span class="spec-check">✦</span></td>
+              <td><span class="spec-check">✦</span></td>
+              <td>—</td>
+              <td><span class="spec-check">✦</span></td>
+            </tr>
+            <tr>
+              <td>UPF 50+ Protection</td>
+              <td>—</td>
+              <td><span class="spec-check">✦</span></td>
+              <td>—</td>
+              <td><span class="spec-check">✦</span></td>
+            </tr>
+            <tr>
+              <td>Antimicrobial Treatment</td>
+              <td><span class="spec-check">✦</span></td>
+              <td><span class="spec-check">✦</span></td>
+              <td><span class="spec-check">✦</span></td>
+              <td><span class="spec-check">✦</span></td>
+            </tr>
+            <tr>
+              <td>Recycled Fibres</td>
+              <td>—</td>
+              <td><span class="spec-check">✦</span></td>
+              <td><span class="spec-check">✦</span></td>
+              <td><span class="spec-check">✦</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURE SPLIT: SUSTAINABILITY ── -->
+  <div class="sports-feature" aria-label="Sustainability feature">
+    <div class="sports-feature-text espresso fade-in">
+      <span class="section-label">Our Commitment</span>
+      <h2>Sport Luxe, Sustainably Made</h2>
+      <div class="divider divider--left"></div>
+      <p>Performance fashion doesn't have to cost the planet. Our Sport Luxe division operates under Aura Archive's sustainability charter — every garment is designed with longevity, ethical sourcing, and minimal waste at its core.</p>
+      <ul>
+        <li>100% ethical manufacturing partners</li>
+        <li>Plastic-free packaging across all Sport Luxe orders</li>
+        <li>Take-back programme for worn Sport Luxe pieces</li>
+        <li>Carbon-neutral shipping on all domestic orders</li>
+      </ul>
+      <a href="about.html" class="btn btn-gold" style="align-self:flex-start;">Our Values</a>
+    </div>
+    <div class="sports-feature-img">
+      <img src="images/sports-3.jpg"
+           alt="Sustainable luxury sportswear hanging on a bamboo rack in a natural light studio"
+           loading="lazy" />
+    </div>
+  </div>
+
+  <!-- ── PARALLAX CTA ── -->
+  <div class="parallax-section" aria-label="Sport Luxe call to action">
+    <div class="parallax-bg" role="img" aria-label="Athletic backdrop with motion blur"
+         style="background-image: url('images/sports-hero.jpg');"></div>
+    <div class="container">
+      <div class="parallax-content text-center fade-in" style="max-width:100%;">
+        <span class="section-label">Get Started</span>
+        <h2 style="font-size:clamp(1.8rem,4vw,3rem); margin-bottom:1.25rem;">Wear Your Best. Perform at Your Peak.</h2>
+        <p style="opacity:0.8; margin-bottom:2rem; max-width:520px; margin-left:auto; margin-right:auto;">Book a private Sport Luxe fitting and let our specialists build a performance wardrobe tailored to your body, your sport, and your style.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-gold">Book a Fitting</a>
+          <a href="gallery.html" class="btn btn-outline">View Lookbook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+          <p>A high-end fashion boutique curating contemporary couture, bridal collections, and luxury lifestyle experiences. Style is not what you wear — it is who you are.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="wedding.html">Wedding</a></li>
+            <li><a href="bar.html">Bar &amp; Lounge</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="staff.html">Our Staff</a></li>
+            <li><a href="jobs.html">Careers</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reference.html">References</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact.html">123 Couture Lane, Sydney NSW 2000</a></li>
+            <li><a href="tel:+61291234567">+61 2 9123 4567</a></li>
+            <li><a href="mailto:hello@auraarchive.com.au">hello@auraarchive.com.au</a></li>
+          </ul>
+          <h4 style="margin-top:1.5rem;">Hours</h4>
+          <ul>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Mon–Sat: 10am – 7pm</span></li>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Sunday: 11am – 5pm</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p>
+                <!-- Source: Font Awesome social icons — https://fontawesome.com | Font Awesome Free Licence -->
+        <div class="social-icons" aria-label="Follow us on social media">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <div class="w3c-badges">
+          <a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener">
+            <img src="images/w3c-html5.png" alt="Valid HTML5 — W3C validation badge" width="88" height="31" />
+          </a>
+          <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener">
+            <img src="images/w3c-css.png" alt="Valid CSS — W3C CSS validation badge" width="88" height="31" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

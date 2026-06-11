@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team — Aura Archive</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="shortcut icon" href="images/favicon.svg" />
+  <meta name="description" content="Meet the passionate team behind Aura Archive — stylists, buyers, designers, and hospitality experts who bring our luxury fashion vision to life." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .staff-hero-bg { background-image: url('images/gallery-6.jpg'); }
+
+    /* Leadership grid */
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .staff-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .staff-card-img {
+      height: 400px;
+      overflow: hidden;
+      position: relative;
+    }
+    .staff-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top;
+      filter: brightness(0.82);
+      transition: transform 0.65s ease, filter 0.65s ease;
+    }
+    .staff-card:hover .staff-card-img img { transform: scale(1.05); filter: brightness(0.55); }
+    .staff-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,28,28,0.92) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.75rem;
+      color: var(--ivory);
+    }
+    .staff-card-overlay .role {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .staff-card-overlay h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .staff-bio {
+      font-size: 0.82rem;
+      font-weight: 300;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      line-height: 1.5;
+    }
+    .staff-card:hover .staff-bio { opacity: 0.85; transform: translateY(0); }
+
+    /* Full team list */
+    .team-department {
+      margin-bottom: 3.5rem;
+    }
+    .dept-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(201,169,110,0.25);
+    }
+    .dept-header h3 {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .dept-count {
+      font-size: 0.7rem;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0;
+    }
+    .team-members {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .member-card {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1rem;
+      border: 1px solid rgba(28,28,28,0.08);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .member-card:hover { border-color: var(--gold); transform: translateX(4px); }
+    .member-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .member-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .member-info h4 { font-size: 0.95rem; margin-bottom: 0.15rem; }
+    .member-info .member-role {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .member-info .member-since {
+      font-size: 0.72rem;
+      opacity: 0.5;
+      margin-top: 0.15rem;
+    }
+
+    /* Culture section */
+    .culture-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .culture-item {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+    }
+    .culture-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6);
+      transition: transform 0.6s ease;
+    }
+    .culture-item:hover img { transform: scale(1.05); }
+    .culture-label {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem;
+      color: var(--ivory);
+    }
+    .culture-label span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .culture-label h4 { font-size: 1.15rem; }
+
+    /* Values strip */
+    .values-strip {
+      background: var(--espresso);
+      color: var(--ivory);
+      padding: 60px 0;
+    }
+    .values-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      gap: 2rem;
+    }
+    .vs-item h4 { font-size: 1rem; margin-bottom: 0.4rem; color: var(--gold); }
+    .vs-item p  { font-size: 0.82rem; font-weight: 300; opacity: 0.7; }
+
+    /* Join banner */
+    .join-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+    }
+    .join-banner-img { overflow: hidden; }
+    .join-banner-img img { width: 100%; height: 100%; object-fit: cover; }
+    .join-banner-text {
+      background: var(--charcoal);
+      color: var(--ivory);
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .join-banner-text p { opacity: 0.75; margin-bottom: 1.5rem; }
+
+    @media (max-width: 900px) {
+      .leadership-grid { grid-template-columns: 1fr 1fr; }
+      .culture-grid { grid-template-columns: 1fr; }
+      .values-strip-grid { grid-template-columns: 1fr 1fr; }
+      .join-banner { grid-template-columns: 1fr; }
+      .join-banner-img { height: 280px; }
+      .join-banner-text { padding: 2.5rem 2rem; }
+    }
+    @media (max-width: 600px) {
+      .leadership-grid { grid-template-columns: 1fr; }
+      .values-strip-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="events.html">Events</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="sports.html">Sports</a></li>
+          </ul>
+        </li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="wedding.html">Wedding</a></li>
+        <li><a href="bar.html">Bar</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="staff.html" class="active">Staff</a></li>
+        <li><a href="jobs.html">Careers</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="reference.html" class="btn-ref">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero" aria-label="Staff page hero">
+    <div class="hero-bg staff-hero-bg" role="img" aria-label="Aura Archive boutique interior representing the team's work environment"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="section-label">The People</span>
+        <h1>The Faces Behind<br><em>the Archive</em></h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTRO ── -->
+  <section class="section" aria-labelledby="staff-intro">
+    <div class="container text-center">
+      <div class="fade-in">
+        <span class="section-label">Our Team</span>
+        <h2 class="section-title" id="staff-intro">Passion Meets Expertise</h2>
+        <div class="divider"></div>
+        <p class="section-desc">Behind every extraordinary experience at Aura Archive is an extraordinary person. Our team of 28 professionals brings together decades of expertise in fashion, styling, hospitality, and design — united by a shared obsession with excellence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LEADERSHIP ── -->
+  <section class="section" style="padding-top:0;" aria-labelledby="leadership-heading">
+    <div class="container">
+      <div class="fade-in" style="margin-bottom:2rem;">
+        <span class="section-label">Leadership</span>
+        <h2 id="leadership-heading">Creative Direction</h2>
+        <div class="divider divider--left"></div>
+      </div>
+      <div class="leadership-grid">
+
+        <article class="staff-card fade-in">
+          <div class="staff-card-img">
+            <img src="images/staff-1.jpg"
+                 alt="Sophia Laurent, Creative Director of Aura Archive, in an elegant navy blazer"
+                 loading="lazy" />
+            <div class="staff-card-overlay">
+              <span class="role">Creative Director</span>
+              <h3>Sophia Laurent</h3>
+              <p class="staff-bio">With 18 years across Paris, Milan, and Sydney, Sophia founded Aura Archive with a vision to bring true couture curation to Australia. Her eye is unmatched, her standards absolute.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="staff-card fade-in">
+          <div class="staff-card-img">
+            <img src="images/staff-2.jpg"
+                 alt="Marcus Chen, Head Buyer of Aura Archive, in a tailored charcoal suit"
+                 loading="lazy" />
+            <div class="staff-card-overlay">
+              <span class="role">Head Buyer</span>
+              <h3>Marcus Chen</h3>
+              <p class="staff-bio">Marcus travels the world four times a year to source pieces that belong in the Archive. From Antwerp to Tokyo, his network spans the most influential designers on the planet.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="staff-card fade-in">
+          <div class="staff-card-img">
+            <img src="images/staff-3.jpg"
+                 alt="Amara Osei, Lead Stylist at Aura Archive, wearing a bold printed wrap dress"
+                 loading="lazy" />
+            <div class="staff-card-overlay">
+              <span class="role">Lead Stylist</span>
+              <h3>Amara Osei</h3>
+              <p class="staff-bio">Amara's gift is seeing the person, not just the garment. Her styling sessions are transformative — clients leave not just dressed, but understood. She leads a team of six stylists.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VALUES STRIP ── -->
+  <div class="values-strip" aria-label="Team values">
+    <div class="container">
+      <div class="values-strip-grid">
+        <div class="vs-item fade-in">
+          <h4>28 Team Members</h4>
+          <p>Across styling, buying, hospitality, events, and operations</p>
+        </div>
+        <div class="vs-item fade-in">
+          <h4>12 Nationalities</h4>
+          <p>A truly global perspective on fashion, culture, and beauty</p>
+        </div>
+        <div class="vs-item fade-in">
+          <h4>140+ Years Combined</h4>
+          <p>Of industry experience across our full leadership team</p>
+        </div>
+        <div class="vs-item fade-in">
+          <h4>Zero Turnover</h4>
+          <p>In three years — because people thrive in the Archive</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FULL TEAM ── -->
+  <section class="section" aria-labelledby="full-team-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:3rem;">
+        <span class="section-label">Everyone</span>
+        <h2 id="full-team-heading">The Full Archive Team</h2>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Styling Team -->
+      <div class="team-department fade-in">
+        <div class="dept-header">
+          <h3>Styling &amp; Curation</h3>
+          <span class="dept-count">7</span>
+        </div>
+        <div class="team-members">
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="images/staff-3.jpg" alt="Amara Osei, Lead Stylist" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <h4>Amara Osei</h4>
+              <div class="member-role">Lead Stylist</div>
+              <div class="member-since">With Aura since 2018</div>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="images/staff-5.jpg" alt="Elena Rossi, Senior Stylist" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <h4>Elena Rossi</h4>
+              <div class="member-role">Senior Stylist</div>
+              <div class="member-since">With Aura since 2020</div>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="images/staff-6.jpg" alt="Daniel Park, Bridal Stylist" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <h4>Daniel Park</h4>
+              <div class="member-role">Bridal Stylist</div>
+              <div class="member-since">With Aura since 2022</div>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="images/staff-4.jpg" alt="Thomas Wade, Sport Luxe Stylist" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <h4>Thomas Wade</h4>
+              <div class="member-role">Sport Luxe Stylist</div>
+              <div class="member-since">With Aura since 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buying Team -->
+      <div class="team-department fade-in">
+        <div class="dept-header">
+          <h3>Buying &amp; Sourcing</h3>
+          <span class="dept-count">4</span>
+        </div>
+        <div class="team-members">
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="images/staff-2.jpg" alt="Marcus Chen, Head Buyer" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <h4>Marcus Chen</h4>
+              <div class="member-role">Head Buyer</div>
+              <div class="member-since">With Aura since 2018</div>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="images/staff-5.jpg" alt="Priya Nair, Junior Buyer" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <h4>Priya Nair</h4>
+              <div class="member-role">Junior Buyer</div>
+              <div class="member-since">With Aura since 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events Team -->
+      <div class="team-department fade-in">
+        <div class="dept-header">
+          <h3>Events &amp; Experiences</h3>
+          <span class="dept-count">5</span>
+        </div>
+        <div class="team-members">
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="images/staff-4.jpg" alt="James Kimura, Events Director" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <h4>James Kimura</h4>
+              <div class="member-role">Events Director</div>
+              <div class="member-since">With Aura since 2020</div>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="images/staff-6.jpg" alt="Lucia Ferreira, Events Coordinator" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <h4>Lucia Ferreira</h4>
+              <div class="member-role">Events Coordinator</div>
+              <div class="member-since">With Aura since 2022</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hospitality -->
+      <div class="team-department fade-in">
+        <div class="dept-header">
+          <h3>Bar &amp; Hospitality</h3>
+          <span class="dept-count">6</span>
+        </div>
+        <div class="team-members">
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="images/staff-6.jpg" alt="Rafael Torres, Head Bartender" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <h4>Rafael Torres</h4>
+              <div class="member-role">Head Bartender</div>
+              <div class="member-since">With Aura since 2020</div>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="member-avatar">
+              <img src="images/staff-5.jpg" alt="Mei Lin, Lounge Host" loading="lazy" />
+            </div>
+            <div class="member-info">
+              <h4>Mei Lin</h4>
+              <div class="member-role">Lounge Host</div>
+              <div class="member-since">With Aura since 2021</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CULTURE ── -->
+  <section aria-labelledby="culture-heading">
+    <div class="container" style="padding-bottom:0;">
+      <div class="text-center fade-in" style="padding-bottom:2rem;">
+        <span class="section-label">Life at Aura</span>
+        <h2 id="culture-heading">Our Culture</h2>
+        <div class="divider"></div>
+      </div>
+    </div>
+    <div class="culture-grid">
+      <div class="culture-item fade-in">
+        <img src="images/gallery-6.jpg"
+             alt="Aura Archive team members collaborating in the boutique during a styling session"
+             loading="lazy" />
+        <div class="culture-label">
+          <span>Collaboration</span>
+          <h4>We Create Together</h4>
+        </div>
+      </div>
+      <div class="culture-item fade-in">
+        <img src="images/gallery-7.jpg"
+             alt="Staff member in creative design process with fabric swatches and mood boards"
+             loading="lazy" />
+        <div class="culture-label">
+          <span>Growth</span>
+          <h4>We Grow Together</h4>
+        </div>
+      </div>
+      <div class="culture-item fade-in">
+        <img src="images/lounge.jpg"
+             alt="Aura Archive team celebrating at the Aura Lounge after a successful event"
+             loading="lazy" />
+        <div class="culture-label">
+          <span>Community</span>
+          <h4>We Celebrate Together</h4>
+        </div>
+      </div>
+      <div class="culture-item fade-in">
+        <img src="images/events-1.jpg"
+             alt="Behind-the-scenes preparation for an Aura Archive runway event"
+             loading="lazy" />
+        <div class="culture-label">
+          <span>Excellence</span>
+          <h4>We Deliver Together</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── JOIN BANNER ── -->
+  <div class="join-banner" aria-label="Join the team call to action">
+    <div class="join-banner-img">
+      <img src="images/jobs-office.jpg"
+           alt="Aura Archive boutique — an aspirational place to work in luxury fashion"
+           loading="lazy" />
+    </div>
+    <div class="join-banner-text fade-in">
+      <span class="section-label">We're Hiring</span>
+      <h2>Become Part of the Archive</h2>
+      <div class="divider divider--left"></div>
+      <p>We are always looking for passionate, talented individuals who share our love of fashion and our commitment to extraordinary experiences.</p>
+      <a href="jobs.html" class="btn btn-gold" style="align-self:flex-start;">View Open Positions</a>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+          <p>A high-end fashion boutique curating contemporary couture, bridal collections, and luxury lifestyle experiences. Style is not what you wear — it is who you are.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="wedding.html">Wedding</a></li>
+            <li><a href="bar.html">Bar &amp; Lounge</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="staff.html">Our Staff</a></li>
+            <li><a href="jobs.html">Careers</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reference.html">References</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact.html">123 Couture Lane, Sydney NSW 2000</a></li>
+            <li><a href="tel:+61291234567">+61 2 9123 4567</a></li>
+            <li><a href="mailto:hello@auraarchive.com.au">hello@auraarchive.com.au</a></li>
+          </ul>
+          <h4 style="margin-top:1.5rem;">Hours</h4>
+          <ul>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Mon–Sat: 10am – 7pm</span></li>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Sunday: 11am – 5pm</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p>
+                <!-- Source: Font Awesome social icons — https://fontawesome.com | Font Awesome Free Licence -->
+        <div class="social-icons" aria-label="Follow us on social media">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <div class="w3c-badges">
+          <a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener">
+            <img src="images/w3c-html5.png" alt="Valid HTML5 — W3C validation badge" width="88" height="31" />
+          </a>
+          <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener">
+            <img src="images/w3c-css.png" alt="Valid CSS — W3C CSS validation badge" width="88" height="31" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

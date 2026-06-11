@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridal &amp; Wedding — Aura Archive</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="shortcut icon" href="images/favicon.svg" />
+  <meta name="description" content="Aura Archive's bridal studio — bespoke wedding gowns, bridal party styling, and a complete wedding fashion experience curated for the most important day of your life." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .wedding-hero-bg { background-image: url('images/wedding-hero.jpg'); }
+
+    /* Full-height hero */
+    .wedding-hero { height: 100vh; min-height: 600px; }
+
+    /* Bridal intro split */
+    .bridal-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+    }
+    .bridal-split-img { overflow: hidden; }
+    .bridal-split-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s ease; }
+    .bridal-split-img:hover img { transform: scale(1.04); }
+    .bridal-split-text {
+      padding: 5rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .bridal-split-text p { opacity: 0.78; margin-bottom: 1rem; }
+
+    /* Collection grid */
+    .bridal-collection {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .bridal-item {
+      position: relative;
+      overflow: hidden;
+    }
+    .bridal-item-img {
+      height: 500px;
+      overflow: hidden;
+    }
+    .bridal-item-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top;
+      filter: brightness(0.88);
+      transition: transform 0.65s ease, filter 0.65s ease;
+    }
+    .bridal-item:hover .bridal-item-img img { transform: scale(1.05); filter: brightness(0.65); }
+    .bridal-item-info {
+      padding: 1.5rem 0;
+    }
+    .bridal-item-info .collection-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .bridal-item-info h3 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+    .bridal-item-info p  { font-size: 0.82rem; font-weight: 300; color: #777; }
+
+    /* Process */
+    .bridal-process {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      counter-reset: bstep;
+    }
+    .bstep {
+      counter-increment: bstep;
+      padding: 2.5rem 1.75rem;
+      border-right: 1px solid rgba(201,169,110,0.15);
+      position: relative;
+      text-align: center;
+    }
+    .bstep:last-child { border-right: none; }
+    .bstep::before {
+      content: counter(bstep, decimal-leading-zero);
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      color: rgba(201,169,110,0.2);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+    .bstep h4 { font-size: 0.85rem; margin-bottom: 0.4rem; color: var(--ivory); }
+    .bstep p  { font-size: 0.78rem; font-weight: 300; opacity: 0.55; }
+
+    /* Testimonials carousel-style */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .bridal-testimonial {
+      background: var(--ivory);
+      padding: 2rem;
+      border-top: 3px solid var(--gold);
+    }
+    .bridal-testimonial blockquote {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--espresso);
+      margin-bottom: 1.25rem;
+    }
+    .bridal-testimonial .bride-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .bridal-testimonial .bride-date {
+      font-size: 0.72rem;
+      opacity: 0.5;
+      margin-top: 0.15rem;
+    }
+
+    /* Full editorial parallax */
+    .bridal-parallax {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: var(--espresso);
+    }
+    .bridal-parallax-bg {
+      position: absolute;
+      inset: -60px 0;
+      background-image: url('images/wedding-3.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      opacity: 0.25;
+    }
+    .bridal-parallax-content {
+      position: relative;
+      z-index: 2;
+      color: var(--ivory);
+      text-align: center;
+      width: 100%;
+      padding: 4rem 2rem;
+    }
+    .bridal-parallax-content h2 { margin-bottom: 1rem; }
+    .bridal-parallax-content p  { opacity: 0.75; max-width: 560px; margin: 0 auto 2rem; }
+
+    /* Packages */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .package-card {
+      border: 1px solid rgba(28,28,28,0.1);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: border-color 0.35s ease, transform 0.35s ease;
+    }
+    .package-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+    .package-card.featured {
+      background: var(--charcoal);
+      color: var(--ivory);
+      border-color: var(--gold);
+    }
+    .package-badge {
+      position: absolute;
+      top: -1px; right: 1.5rem;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+    }
+    .package-name {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .package-price {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      margin-bottom: 0.25rem;
+    }
+    .package-from { font-size: 0.75rem; opacity: 0.5; margin-bottom: 1.5rem; }
+    .package-features {
+      list-style: none;
+      margin-bottom: 1.75rem;
+    }
+    .package-features li {
+      font-size: 0.85rem;
+      font-weight: 300;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(28,28,28,0.08);
+      padding-left: 1.2rem;
+      position: relative;
+      opacity: 0.82;
+    }
+    .package-card.featured .package-features li { border-color: rgba(255,255,255,0.08); }
+    .package-features li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.6rem;
+      top: 0.65rem;
+    }
+
+    /* Enquiry form */
+    .bridal-enquiry {
+      background: var(--charcoal);
+      color: var(--ivory);
+      padding: 80px 0;
+    }
+    .enquiry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .enquiry-grid .full { grid-column: 1 / -1; }
+    .bridal-enquiry .form-group label { color: var(--gold); }
+    .bridal-enquiry input,
+    .bridal-enquiry select,
+    .bridal-enquiry textarea {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(201,169,110,0.3);
+      color: var(--ivory);
+    }
+    .bridal-enquiry select option { background: var(--charcoal); }
+
+    @media (max-width: 900px) {
+      .bridal-split   { grid-template-columns: 1fr; }
+      .bridal-split-text { padding: 3rem 2rem; }
+      .bridal-collection { grid-template-columns: 1fr 1fr; }
+      .bridal-process { grid-template-columns: 1fr 1fr; }
+      .bstep { border-right: none; border-bottom: 1px solid rgba(201,169,110,0.15); }
+      .bstep:last-child { border-bottom: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .enquiry-grid  { grid-template-columns: 1fr; }
+      .enquiry-grid .full { grid-column: 1; }
+    }
+    @media (max-width: 600px) {
+      .bridal-collection { grid-template-columns: 1fr; }
+      .bridal-process    { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="events.html">Events</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="sports.html">Sports</a></li>
+          </ul>
+        </li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="wedding.html" class="active">Wedding</a></li>
+        <li><a href="bar.html">Bar</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="jobs.html">Careers</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="reference.html" class="btn-ref">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── FULL HERO ── -->
+  <section class="hero wedding-hero" aria-label="Wedding hero">
+    <div class="hero-bg wedding-hero-bg" role="img" aria-label="Bride in a luxury ivory gown in a sunlit garden setting"></div>
+    <div class="hero-content">
+      <span class="section-label">Bridal Studio</span>
+      <h1>The Day You've<br><em>Always Imagined</em></h1>
+      <p>Bespoke bridal gowns, complete wedding party styling, and an experience as unforgettable as the day itself.</p>
+      <div class="hero-cta">
+        <a href="#enquire" class="btn btn-gold">Book a Consultation</a>
+        <a href="#collection" class="btn btn-outline">View the Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BRIDAL INTRO ── -->
+  <div class="bridal-split" aria-label="Bridal studio introduction">
+    <div class="bridal-split-img">
+      <img src="images/wedding-1.jpg"
+           alt="Aura Archive bridal studio — a soft, sunlit space with white draping and designer gowns on display"
+           loading="lazy" />
+    </div>
+    <div class="bridal-split-text fade-in">
+      <span class="section-label">The Aura Bridal Studio</span>
+      <h2>Your Gown, Your Story</h2>
+      <div class="divider divider--left"></div>
+      <p>We opened our bridal studio in 2022 with a single belief: that every bride deserves to feel like herself — only more so. Not a version of a trend, not a replica of a look she saw online, but a gown that is unmistakably, entirely hers.</p>
+      <p>Our team of bridal specialists work with each bride across multiple appointments to design or select a gown that fits not just her body, but her vision, her day, and her story.</p>
+      <a href="#enquire" class="btn btn-dark" style="align-self:flex-start; margin-top:1rem;">Begin Your Journey</a>
+    </div>
+  </div>
+
+  <!-- ── COLLECTION ── -->
+  <section class="section" id="collection" aria-labelledby="collection-heading">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="section-label">2026 Bridal</span>
+        <h2 class="section-title" id="collection-heading">The Bridal Collection</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="bridal-collection">
+        <article class="bridal-item fade-in">
+          <div class="bridal-item-img">
+            <img src="images/wedding-2.jpg"
+                 alt="The Ivory Dream — a structured ivory ball gown with cathedral train and hand-embroidered bodice"
+                 loading="lazy" />
+          </div>
+          <div class="bridal-item-info">
+            <p class="collection-label">Signature</p>
+            <h3>The Ivory Dream</h3>
+            <p>Structured duchess satin, cathedral train, hand-embroidered bodice, covered buttons</p>
+          </div>
+        </article>
+        <article class="bridal-item fade-in">
+          <div class="bridal-item-img">
+            <img src="images/wedding-3.jpg"
+                 alt="The Champagne Column — a sleek column gown in champagne silk with plunging back"
+                 loading="lazy" />
+          </div>
+          <div class="bridal-item-info">
+            <p class="collection-label">Contemporary</p>
+            <h3>The Champagne Column</h3>
+            <p>Bias-cut champagne silk, plunging open back, delicate spaghetti straps, chapel train</p>
+          </div>
+        </article>
+        <article class="bridal-item fade-in">
+          <div class="bridal-item-img">
+            <img src="images/wedding-4.jpg"
+                 alt="The Garden Romance — an A-line gown in soft ivory with floral lace appliqué and sheer sleeves"
+                 loading="lazy" />
+          </div>
+          <div class="bridal-item-info">
+            <p class="collection-label">Romantic</p>
+            <h3>The Garden Romance</h3>
+            <p>A-line silhouette, Alençon lace appliqué, long sheer sleeves, sweetheart neckline</p>
+          </div>
+        </article>
+      </div>
+      <div class="text-center" style="margin-top:2.5rem;">
+        <a href="#enquire" class="btn btn-dark">Request a Private Viewing</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROCESS ── -->
+  <section class="section section--dark" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:2.5rem;">
+        <span class="section-label">Your Journey</span>
+        <h2 id="process-heading">The Bridal Experience</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="bridal-process fade-in">
+        <div class="bstep">
+          <h4>Discovery Consultation</h4>
+          <p>A private 60-min appointment to explore your vision, style, and wedding day details.</p>
+        </div>
+        <div class="bstep">
+          <h4>Gown Selection</h4>
+          <p>Try our curated selection or begin the bespoke design process with our lead bridal stylist.</p>
+        </div>
+        <div class="bstep">
+          <h4>Design &amp; Creation</h4>
+          <p>Your chosen gown is crafted or customised by our atelier partners over 12–16 weeks.</p>
+        </div>
+        <div class="bstep">
+          <h4>Fittings</h4>
+          <p>Two to three fittings with our in-house seamstress to perfect every detail and seam.</p>
+        </div>
+        <div class="bstep">
+          <h4>Your Day</h4>
+          <p>Your gown is delivered, steamed, and ready — with our bridal team available on the day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PACKAGES ── -->
+  <section class="section" aria-labelledby="packages-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:2.5rem;">
+        <span class="section-label">Investment</span>
+        <h2 id="packages-heading">Bridal Packages</h2>
+        <div class="divider"></div>
+        <p class="section-desc">All packages include your initial consultation, dedicated bridal stylist, and Aura Lounge welcome drinks for the bride and up to two guests.</p>
+      </div>
+      <div class="packages-grid fade-in">
+        <div class="package-card">
+          <p class="package-name">The Essentials</p>
+          <div class="package-price">$2,800</div>
+          <p class="package-from">Starting from · Ready-to-wear gown</p>
+          <ul class="package-features">
+            <li>Bridal consultation (60 min)</li>
+            <li>Ready-to-wear gown selection</li>
+            <li>Two fitting appointments</li>
+            <li>Basic alterations included</li>
+            <li>Gown pressing &amp; delivery</li>
+          </ul>
+          <a href="#enquire" class="btn btn-dark" style="display:block; text-align:center;">Enquire</a>
+        </div>
+        <div class="package-card featured">
+          <div class="package-badge">Most Popular</div>
+          <p class="package-name">The Archive Bride</p>
+          <div class="package-price">$6,500</div>
+          <p class="package-from">Starting from · Semi-bespoke gown</p>
+          <ul class="package-features">
+            <li>Extended consultation (90 min)</li>
+            <li>Semi-bespoke gown design</li>
+            <li>Three fitting appointments</li>
+            <li>Full alterations included</li>
+            <li>Bridal party styling session</li>
+            <li>Accessories curation</li>
+            <li>Gown pressing &amp; delivery</li>
+          </ul>
+          <a href="#enquire" class="btn btn-gold" style="display:block; text-align:center;">Enquire</a>
+        </div>
+        <div class="package-card">
+          <p class="package-name">The Couture Bride</p>
+          <div class="package-price">$14,000+</div>
+          <p class="package-from">Fully bespoke · Atelier-made</p>
+          <ul class="package-features">
+            <li>Multiple design consultations</li>
+            <li>Fully bespoke atelier gown</li>
+            <li>Unlimited fittings</li>
+            <li>Complete bridal party styling</li>
+            <li>Honeymoon wardrobe curation</li>
+            <li>On-day bridal stylist</li>
+            <li>Post-wedding gown care</li>
+          </ul>
+          <a href="#enquire" class="btn btn-dark" style="display:block; text-align:center;">Enquire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PARALLAX ── -->
+  <div class="bridal-parallax" aria-label="Bridal mood section">
+    <div class="bridal-parallax-bg" role="img" aria-label="Romantic bridal editorial backdrop"></div>
+    <div class="bridal-parallax-content fade-in">
+      <span class="section-label">Bridal Party</span>
+      <h2>Dress the Whole Party</h2>
+      <p>From bridesmaids to mothers of the bride, our team styles your entire wedding party with the same care and attention we give the gown. Coordinated, cohesive, and completely stunning.</p>
+      <a href="#enquire" class="btn btn-gold">Enquire About Party Styling</a>
+    </div>
+  </div>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="section" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:2.5rem;">
+        <span class="section-label">Real Brides</span>
+        <h2 id="testimonials-heading">Their Stories</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="testimonials-grid fade-in">
+        <div class="bridal-testimonial">
+          <blockquote>"I walked into Aura Archive with no idea what I wanted. I walked out with a gown that was more me than anything I'd ever imagined. Amara just understood everything — without me having to say a word."</blockquote>
+          <div class="bride-name">Chloe &amp; James</div>
+          <div class="bride-date">Married March 2025 · Hunter Valley</div>
+        </div>
+        <div class="bridal-testimonial">
+          <blockquote>"The level of care from the first appointment to the day of the wedding was extraordinary. My gown was perfect. My bridesmaids looked stunning. The whole team went far beyond what I expected."</blockquote>
+          <div class="bride-name">Priya &amp; Ravi</div>
+          <div class="bride-date">Married September 2025 · Sydney Harbour</div>
+        </div>
+        <div class="bridal-testimonial">
+          <blockquote>"Choosing the Couture Bride package was the best decision we made for the entire wedding. My gown was handmade specifically for me — I can't describe how it felt to put it on for the first time."</blockquote>
+          <div class="bride-name">Isabella &amp; Lucas</div>
+          <div class="bride-date">Married January 2026 · Bowral</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ENQUIRY FORM ── -->
+  <section class="bridal-enquiry" id="enquire" aria-labelledby="enquiry-heading">
+    <div class="container">
+      <div class="text-center fade-in" style="margin-bottom:3rem;">
+        <span class="section-label">Begin Your Journey</span>
+        <h2 id="enquiry-heading">Book a Bridal Consultation</h2>
+        <div class="divider"></div>
+        <p style="opacity:0.6; max-width:520px; margin:0 auto;">All consultations are complimentary and held in our private bridal suite. We recommend booking at least 12 months before your wedding date for bespoke gowns.</p>
+      </div>
+      <form action="#" method="post" aria-label="Bridal enquiry form" style="max-width:780px; margin:0 auto;">
+        <div class="enquiry-grid fade-in">
+          <div class="form-group">
+            <label for="bride-name">Your Name *</label>
+            <input type="text" id="bride-name" name="name" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="bride-email">Email Address *</label>
+            <input type="email" id="bride-email" name="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="bride-phone">Phone Number</label>
+            <input type="tel" id="bride-phone" name="phone" placeholder="+61 4xx xxx xxx" />
+          </div>
+          <div class="form-group">
+            <label for="wedding-date">Wedding Date *</label>
+            <input type="date" id="wedding-date" name="wedding_date" required />
+          </div>
+          <div class="form-group">
+            <label for="package-interest">Package Interest</label>
+            <select id="package-interest" name="package">
+              <option value="" disabled selected>Select a package</option>
+              <option>The Essentials</option>
+              <option>The Archive Bride</option>
+              <option>The Couture Bride</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="party-size">Bridal Party Size</label>
+            <select id="party-size" name="party_size">
+              <option value="" disabled selected>Select</option>
+              <option>Bride only</option>
+              <option>Bride + 1–2</option>
+              <option>Bride + 3–5</option>
+              <option>Bride + 6+</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="bride-vision">Tell Us About Your Vision</label>
+            <textarea id="bride-vision" name="vision" placeholder="Share your inspiration, style preferences, wedding venue, or anything else that helps us understand your dream day..."></textarea>
+          </div>
+          <div class="form-group full" style="text-align:center;">
+            <button type="submit" class="btn btn-gold" style="padding:1rem 3rem;">Request Consultation</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><!-- Source: Font Awesome icon — https://fontawesome.com --><i class="fa-solid fa-gem" style="color:var(--gold);font-size:0.9rem;margin-right:0.4rem;"></i>Aura <span>Archive</span></a>
+          <p>A high-end fashion boutique curating contemporary couture, bridal collections, and luxury lifestyle experiences. Style is not what you wear — it is who you are.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="wedding.html">Wedding</a></li>
+            <li><a href="bar.html">Bar &amp; Lounge</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="staff.html">Our Staff</a></li>
+            <li><a href="jobs.html">Careers</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reference.html">References</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Bridal Studio</h4>
+          <ul>
+            <li><a href="contact.html">123 Couture Lane, Sydney NSW 2000</a></li>
+            <li><a href="tel:+61291234567">+61 2 9123 4567</a></li>
+            <li><a href="mailto:bridal@auraarchive.com.au">bridal@auraarchive.com.au</a></li>
+          </ul>
+          <h4 style="margin-top:1.5rem;">Studio Hours</h4>
+          <ul>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Tue–Sat: By appointment</span></li>
+            <li><span style="opacity:0.6; font-size:0.85rem;">Sunday: Bridal appointments only</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p>
+                <!-- Source: Font Awesome social icons — https://fontawesome.com | Font Awesome Free Licence -->
+        <div class="social-icons" aria-label="Follow us on social media">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <div class="w3c-badges">
+          <a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener">
+            <img src="images/w3c-html5.png" alt="Valid HTML5 — W3C validation badge" width="88" height="31" />
+          </a>
+          <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener">
+            <img src="images/w3c-css.png" alt="Valid CSS — W3C CSS validation badge" width="88" height="31" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
